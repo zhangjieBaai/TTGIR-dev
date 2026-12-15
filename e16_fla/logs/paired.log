@@ -1,0 +1,17 @@
+k64/full_601.json tri 51.584 50.728 1.0167 0.0006 15 below
+k64/full_602.json both 51.968 50.976 1.0194 0.0008 15 below
+k64/full_602.json tri 51.968 51.216 1.0155 0.0008 15 below
+k64/full_603.json both 51.704 51.032 1.0138 0.0044 15 below
+k64/full_603.json tri 51.704 50.832 1.0169 0.0044 15 below
+k64/run_501.json both 13.976 12.944 1.0796 0.0006 15 pass
+k64/run_501.json tri 13.976 13.104 1.0675 0.0006 15 pass
+k64/run_502.json both 14.024 12.976 1.0799 0.0006 15 pass
+k64/run_502.json tri 14.024 13.136 1.068 0.0006 15 pass
+k128/full_602.json both 79.2 77.24 1.0263 0.0006 15 below
+k128/full_602.json tri 79.2 77.336 1.0244 0.0006 15 below
+k128/full_603.json both 79.344 77.408 1.0251 0.0012 15 below
+k128/full_603.json tri 79.344 77.456 1.0239 0.0012 15 below
+k128/run_501.json both 17.92 15.808 1.134 0.0009 15 pass
+k128/run_501.json tri 17.92 15.92 1.1255 0.0009 15 pass
+k128/run_502.json both 17.76 15.688 1.1326 0.0009 15 pass
+k128/run_502.json tri 17.76 15.824 1.123 0.0009 15 pass

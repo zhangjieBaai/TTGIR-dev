@@ -1,0 +1,75 @@
+--- k3_128_8_0.ttgir
++++ both_128_8_0.ttgir
+@@ -120,14 +120,13 @@
+     %ix_67 = arith.addi %ix_65, %ix_66 : tensor<32x128xi32, #blocked1> loc(#loc98)
+     %lhs = tt.splat %h : !tt.ptr<bf16> -> tensor<32x128x!tt.ptr<bf16>, #blocked1> loc(#loc99)
+     %lhs_68 = tt.addptr %lhs, %ix_67 : tensor<32x128x!tt.ptr<bf16>, #blocked1>, tensor<32x128xi32, #blocked1> loc(#loc99)
+-    %lhs_69 = tt.load %lhs_68 : tensor<32x128x!tt.ptr<bf16>, #blocked1> loc(#loc100)
+-    %lhs_70 = ttg.local_alloc %lhs_69 : (tensor<32x128xbf16, #blocked1>) -> !ttg.memdesc<32x128xbf16, #shared2, #smem> loc(#loc100)
++    %hview0 = ttg.memdesc_subslice %w[0, 0] : !ttg.memdesc<128x128xbf16, #shared, #smem> -> !ttg.memdesc<32x128xbf16, #shared, #smem, 128x128>
+     %rhs = tt.splat %dh : !tt.ptr<bf16> -> tensor<32x128x!tt.ptr<bf16>, #blocked1> loc(#loc101)
+     %rhs_71 = tt.addptr %rhs, %ix_67 : tensor<32x128x!tt.ptr<bf16>, #blocked1>, tensor<32x128xi32, #blocked1> loc(#loc101)
+-    %rhs_72 = tt.load %rhs_71 : tensor<32x128x!tt.ptr<bf16>, #blocked1> loc(#loc102)
+-    %prod = ttg.convert_layout %rhs_72 : tensor<32x128xbf16, #blocked1> -> tensor<32x128xbf16, #linear> loc(#loc103)
++    %dhview0 = ttg.memdesc_subslice %s[0, 0] : !ttg.memdesc<128x128xbf16, #shared, #smem> -> !ttg.memdesc<32x128xbf16, #shared, #smem, 128x128>
++    %prod = ttg.local_load %dhview0 : !ttg.memdesc<32x128xbf16, #shared, #smem, 128x128> -> tensor<32x128xbf16, #linear> loc(#loc103)
+     %prod_73 = tt.trans %prod {order = array<i32: 1, 0>} : tensor<32x128xbf16, #linear> -> tensor<128x32xbf16, #ttg.dot_op<{opIdx = 1, parent = #mma1, kWidth = 2}>> loc(#loc103)
+-    %lhs_74 = ttg.local_load %lhs_70 : !ttg.memdesc<32x128xbf16, #shared2, #smem> -> tensor<32x128xbf16, #ttg.dot_op<{opIdx = 0, parent = #mma1, kWidth = 2}>> loc(#loc100)
++    %lhs_74 = ttg.local_load %hview0 : !ttg.memdesc<32x128xbf16, #shared, #smem, 128x128> -> tensor<32x128xbf16, #ttg.dot_op<{opIdx = 0, parent = #mma1, kWidth = 2}>> loc(#loc100)
+     %prod_75 = tt.dot %lhs_74, %prod_73, %cst_5, inputPrecision = tf32 : tensor<32x128xbf16, #ttg.dot_op<{opIdx = 0, parent = #mma1, kWidth = 2}>> * tensor<128x32xbf16, #ttg.dot_op<{opIdx = 1, parent = #mma1, kWidth = 2}>> -> tensor<32x32xf32, #mma1> loc(#loc104)
+     %7 = arith.muli %ix_63, %cst_3 : tensor<32x1xi32, #blocked2> loc(#loc49)
+     %8 = tt.splat %rh : !tt.ptr<f32> -> tensor<32x1x!tt.ptr<f32>, #blocked2> loc(#loc50)
+@@ -148,13 +147,12 @@
+     %ix_82 = tt.broadcast %ix_81 : tensor<32x1xi32, #blocked1> -> tensor<32x128xi32, #blocked1> loc(#loc98)
+     %ix_83 = arith.addi %ix_82, %ix_66 : tensor<32x128xi32, #blocked1> loc(#loc98)
+     %lhs_84 = tt.addptr %lhs, %ix_83 : tensor<32x128x!tt.ptr<bf16>, #blocked1>, tensor<32x128xi32, #blocked1> loc(#loc99)
+-    %lhs_85 = tt.load %lhs_84 : tensor<32x128x!tt.ptr<bf16>, #blocked1> loc(#loc100)
+-    %lhs_86 = ttg.local_alloc %lhs_85 : (tensor<32x128xbf16, #blocked1>) -> !ttg.memdesc<32x128xbf16, #shared2, #smem> loc(#loc100)
++    %hview1 = ttg.memdesc_subslice %w[32, 0] : !ttg.memdesc<128x128xbf16, #shared, #smem> -> !ttg.memdesc<32x128xbf16, #shared, #smem, 128x128>
+     %rhs_87 = tt.addptr %rhs, %ix_83 : tensor<32x128x!tt.ptr<bf16>, #blocked1>, tensor<32x128xi32, #blocked1> loc(#loc101)
+-    %rhs_88 = tt.load %rhs_87 : tensor<32x128x!tt.ptr<bf16>, #blocked1> loc(#loc102)
+-    %prod_89 = ttg.convert_layout %rhs_88 : tensor<32x128xbf16, #blocked1> -> tensor<32x128xbf16, #linear> loc(#loc103)
++    %dhview1 = ttg.memdesc_subslice %s[32, 0] : !ttg.memdesc<128x128xbf16, #shared, #smem> -> !ttg.memdesc<32x128xbf16, #shared, #smem, 128x128>
++    %prod_89 = ttg.local_load %dhview1 : !ttg.memdesc<32x128xbf16, #shared, #smem, 128x128> -> tensor<32x128xbf16, #linear> loc(#loc103)
+     %prod_90 = tt.trans %prod_89 {order = array<i32: 1, 0>} : tensor<32x128xbf16, #linear> -> tensor<128x32xbf16, #ttg.dot_op<{opIdx = 1, parent = #mma1, kWidth = 2}>> loc(#loc103)
+-    %lhs_91 = ttg.local_load %lhs_86 : !ttg.memdesc<32x128xbf16, #shared2, #smem> -> tensor<32x128xbf16, #ttg.dot_op<{opIdx = 0, parent = #mma1, kWidth = 2}>> loc(#loc100)
++    %lhs_91 = ttg.local_load %hview1 : !ttg.memdesc<32x128xbf16, #shared, #smem, 128x128> -> tensor<32x128xbf16, #ttg.dot_op<{opIdx = 0, parent = #mma1, kWidth = 2}>> loc(#loc100)
+     %prod_92 = tt.dot %lhs_91, %prod_90, %cst_5, inputPrecision = tf32 : tensor<32x128xbf16, #ttg.dot_op<{opIdx = 0, parent = #mma1, kWidth = 2}>> * tensor<128x32xbf16, #ttg.dot_op<{opIdx = 1, parent = #mma1, kWidth = 2}>> -> tensor<32x32xf32, #mma1> loc(#loc104)
+     %16 = arith.muli %ix_80, %cst_3 : tensor<32x1xi32, #blocked2> loc(#loc49)
+     %17 = tt.addptr %8, %16 : tensor<32x1x!tt.ptr<f32>, #blocked2>, tensor<32x1xi32, #blocked2> loc(#loc50)
+@@ -171,13 +169,12 @@
+     %ix_99 = tt.broadcast %ix_98 : tensor<32x1xi32, #blocked1> -> tensor<32x128xi32, #blocked1> loc(#loc98)
+     %ix_100 = arith.addi %ix_99, %ix_66 : tensor<32x128xi32, #blocked1> loc(#loc98)
+     %lhs_101 = tt.addptr %lhs, %ix_100 : tensor<32x128x!tt.ptr<bf16>, #blocked1>, tensor<32x128xi32, #blocked1> loc(#loc99)
+-    %lhs_102 = tt.load %lhs_101 : tensor<32x128x!tt.ptr<bf16>, #blocked1> loc(#loc100)
+-    %lhs_103 = ttg.local_alloc %lhs_102 : (tensor<32x128xbf16, #blocked1>) -> !ttg.memdesc<32x128xbf16, #shared2, #smem> loc(#loc100)
++    %hview2 = ttg.memdesc_subslice %w[64, 0] : !ttg.memdesc<128x128xbf16, #shared, #smem> -> !ttg.memdesc<32x128xbf16, #shared, #smem, 128x128>
+     %rhs_104 = tt.addptr %rhs, %ix_100 : tensor<32x128x!tt.ptr<bf16>, #blocked1>, tensor<32x128xi32, #blocked1> loc(#loc101)
+-    %rhs_105 = tt.load %rhs_104 : tensor<32x128x!tt.ptr<bf16>, #blocked1> loc(#loc102)
+-    %prod_106 = ttg.convert_layout %rhs_105 : tensor<32x128xbf16, #blocked1> -> tensor<32x128xbf16, #linear> loc(#loc103)
++    %dhview2 = ttg.memdesc_subslice %s[64, 0] : !ttg.memdesc<128x128xbf16, #shared, #smem> -> !ttg.memdesc<32x128xbf16, #shared, #smem, 128x128>
++    %prod_106 = ttg.local_load %dhview2 : !ttg.memdesc<32x128xbf16, #shared, #smem, 128x128> -> tensor<32x128xbf16, #linear> loc(#loc103)
+     %prod_107 = tt.trans %prod_106 {order = array<i32: 1, 0>} : tensor<32x128xbf16, #linear> -> tensor<128x32xbf16, #ttg.dot_op<{opIdx = 1, parent = #mma1, kWidth = 2}>> loc(#loc103)
+-    %lhs_108 = ttg.local_load %lhs_103 : !ttg.memdesc<32x128xbf16, #shared2, #smem> -> tensor<32x128xbf16, #ttg.dot_op<{opIdx = 0, parent = #mma1, kWidth = 2}>> loc(#loc100)
++    %lhs_108 = ttg.local_load %hview2 : !ttg.memdesc<32x128xbf16, #shared, #smem, 128x128> -> tensor<32x128xbf16, #ttg.dot_op<{opIdx = 0, parent = #mma1, kWidth = 2}>> loc(#loc100)
+     %prod_109 = tt.dot %lhs_108, %prod_107, %cst_5, inputPrecision = tf32 : tensor<32x128xbf16, #ttg.dot_op<{opIdx = 0, parent = #mma1, kWidth = 2}>> * tensor<128x32xbf16, #ttg.dot_op<{opIdx = 1, parent = #mma1, kWidth = 2}>> -> tensor<32x32xf32, #mma1> loc(#loc104)
+     %21 = arith.muli %ix_97, %cst_3 : tensor<32x1xi32, #blocked2> loc(#loc49)
+     %22 = tt.addptr %8, %21 : tensor<32x1x!tt.ptr<f32>, #blocked2>, tensor<32x1xi32, #blocked2> loc(#loc50)
+@@ -194,13 +191,12 @@
+     %ix_116 = tt.broadcast %ix_115 : tensor<32x1xi32, #blocked1> -> tensor<32x128xi32, #blocked1> loc(#loc98)
+     %ix_117 = arith.addi %ix_116, %ix_66 : tensor<32x128xi32, #blocked1> loc(#loc98)
+     %lhs_118 = tt.addptr %lhs, %ix_117 : tensor<32x128x!tt.ptr<bf16>, #blocked1>, tensor<32x128xi32, #blocked1> loc(#loc99)
+-    %lhs_119 = tt.load %lhs_118 : tensor<32x128x!tt.ptr<bf16>, #blocked1> loc(#loc100)
+-    %lhs_120 = ttg.local_alloc %lhs_119 : (tensor<32x128xbf16, #blocked1>) -> !ttg.memdesc<32x128xbf16, #shared2, #smem> loc(#loc100)
++    %hview3 = ttg.memdesc_subslice %w[96, 0] : !ttg.memdesc<128x128xbf16, #shared, #smem> -> !ttg.memdesc<32x128xbf16, #shared, #smem, 128x128>
+     %rhs_121 = tt.addptr %rhs, %ix_117 : tensor<32x128x!tt.ptr<bf16>, #blocked1>, tensor<32x128xi32, #blocked1> loc(#loc101)
+-    %rhs_122 = tt.load %rhs_121 : tensor<32x128x!tt.ptr<bf16>, #blocked1> loc(#loc102)
+-    %prod_123 = ttg.convert_layout %rhs_122 : tensor<32x128xbf16, #blocked1> -> tensor<32x128xbf16, #linear> loc(#loc103)
++    %dhview3 = ttg.memdesc_subslice %s[96, 0] : !ttg.memdesc<128x128xbf16, #shared, #smem> -> !ttg.memdesc<32x128xbf16, #shared, #smem, 128x128>
++    %prod_123 = ttg.local_load %dhview3 : !ttg.memdesc<32x128xbf16, #shared, #smem, 128x128> -> tensor<32x128xbf16, #linear> loc(#loc103)
+     %prod_124 = tt.trans %prod_123 {order = array<i32: 1, 0>} : tensor<32x128xbf16, #linear> -> tensor<128x32xbf16, #ttg.dot_op<{opIdx = 1, parent = #mma1, kWidth = 2}>> loc(#loc103)
+-    %lhs_125 = ttg.local_load %lhs_120 : !ttg.memdesc<32x128xbf16, #shared2, #smem> -> tensor<32x128xbf16, #ttg.dot_op<{opIdx = 0, parent = #mma1, kWidth = 2}>> loc(#loc100)
++    %lhs_125 = ttg.local_load %hview3 : !ttg.memdesc<32x128xbf16, #shared, #smem, 128x128> -> tensor<32x128xbf16, #ttg.dot_op<{opIdx = 0, parent = #mma1, kWidth = 2}>> loc(#loc100)
+     %prod_126 = tt.dot %lhs_125, %prod_124, %cst_5, inputPrecision = tf32 : tensor<32x128xbf16, #ttg.dot_op<{opIdx = 0, parent = #mma1, kWidth = 2}>> * tensor<128x32xbf16, #ttg.dot_op<{opIdx = 1, parent = #mma1, kWidth = 2}>> -> tensor<32x32xf32, #mma1> loc(#loc104)
+     %26 = arith.muli %ix_114, %cst_3 : tensor<32x1xi32, #blocked2> loc(#loc49)
+     %27 = tt.addptr %8, %26 : tensor<32x1x!tt.ptr<f32>, #blocked2>, tensor<32x1xi32, #blocked2> loc(#loc50)

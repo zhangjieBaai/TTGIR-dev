@@ -1,0 +1,286 @@
+{
+  "normal_w1_source": {
+    "regs": 30,
+    "spills": 0,
+    "shared": 0,
+    "windows_ldg": [
+      0
+    ],
+    "barriers": 1,
+    "code": "0b6f0b3475ed037bc00fb89c6ebc81e8cc85e0f8a16cc489b9891b289710ea97"
+  },
+  "normal_w1_two_calls": {
+    "regs": 28,
+    "spills": 0,
+    "shared": 0,
+    "windows_ldg": [
+      0,
+      0
+    ],
+    "barriers": 2,
+    "code": "00e29959be83d47dc2dee21f674db78964a44e37062beda03affcf71b92b395e"
+  },
+  "normal_w1_late": {
+    "regs": 29,
+    "spills": 0,
+    "shared": 0,
+    "windows_ldg": [
+      0
+    ],
+    "barriers": 1,
+    "code": "ac7a64c48f420db91a2eb96f2ded04a3da5f177af6ea24007a6df947cbfa1584"
+  },
+  "normal_w1_replay": {
+    "regs": 30,
+    "spills": 0,
+    "shared": 0,
+    "windows_ldg": [
+      0
+    ],
+    "barriers": 1,
+    "code": "0b6f0b3475ed037bc00fb89c6ebc81e8cc85e0f8a16cc489b9891b289710ea97"
+  },
+  "normal_w1_adjacent": {
+    "regs": 30,
+    "spills": 0,
+    "shared": 0,
+    "windows_ldg": [
+      0
+    ],
+    "barriers": 1,
+    "code": "43744ffbf5236ca891dbde69a8e5ab3663bba4b3098ddf48e9226758c5081292"
+  },
+  "normal_w1_split": {
+    "regs": 30,
+    "spills": 0,
+    "shared": 0,
+    "windows_ldg": [
+      8
+    ],
+    "barriers": 1,
+    "code": "7ceab7856d6f446f0efd13ee0c4d8e71db4c06d2a68673062fce69a0c1428082"
+  },
+  "normal_w4_source": {
+    "regs": 23,
+    "spills": 0,
+    "shared": 0,
+    "windows_ldg": [
+      0
+    ],
+    "barriers": 1,
+    "code": "65acbe6a60ebfa9cd06d8de46e6bf6bbab57fed0dfb1027852b750ee42ce4ad3"
+  },
+  "normal_w4_two_calls": {
+    "regs": 23,
+    "spills": 0,
+    "shared": 0,
+    "windows_ldg": [
+      0,
+      0
+    ],
+    "barriers": 2,
+    "code": "725f991547cbbf99ced9f8a49f5f89d51959e7cff9e40d8f06f1afdcb9f6dbef"
+  },
+  "normal_w4_late": {
+    "regs": 22,
+    "spills": 0,
+    "shared": 0,
+    "windows_ldg": [
+      0
+    ],
+    "barriers": 1,
+    "code": "46b148ccd2ae2d8bddb9f7fea2d9341afcf16343737999226bb98ba549df6db8"
+  },
+  "normal_w4_replay": {
+    "regs": 23,
+    "spills": 0,
+    "shared": 0,
+    "windows_ldg": [
+      0
+    ],
+    "barriers": 1,
+    "code": "65acbe6a60ebfa9cd06d8de46e6bf6bbab57fed0dfb1027852b750ee42ce4ad3"
+  },
+  "normal_w4_adjacent": {
+    "regs": 23,
+    "spills": 0,
+    "shared": 0,
+    "windows_ldg": [
+      0
+    ],
+    "barriers": 1,
+    "code": "407bedd9e75fcee9e9c280e3e8781487820a32a739d5c64d92461a4185439843"
+  },
+  "normal_w4_split": {
+    "regs": 22,
+    "spills": 0,
+    "shared": 0,
+    "windows_ldg": [
+      2
+    ],
+    "barriers": 1,
+    "code": "9797fc7bddd7340ac36cbe363cede94cd68d262bb3522196b9bb4ce618350fce"
+  },
+  "volatile_w1_source": {
+    "regs": 30,
+    "spills": 0,
+    "shared": 0,
+    "windows_ldg": [
+      0
+    ],
+    "barriers": 1,
+    "code": "ed30cb3e850595affb223b9416811736b4dbd19d0d7326940c387f92f6b3b800"
+  },
+  "volatile_w1_two_calls": {
+    "regs": 28,
+    "spills": 0,
+    "shared": 0,
+    "windows_ldg": [
+      0,
+      0
+    ],
+    "barriers": 2,
+    "code": "440a5c2432db04dda7749b892a20005224a80ae57275e82d914c8919a3c5734c"
+  },
+  "volatile_w1_late": {
+    "regs": 29,
+    "spills": 0,
+    "shared": 0,
+    "windows_ldg": [
+      0
+    ],
+    "barriers": 1,
+    "code": "c0dc0c445db171d2dd107c511402cf26f615ea8deb26b6f07f999dab7e1fe1d4"
+  },
+  "volatile_w1_replay": {
+    "regs": 30,
+    "spills": 0,
+    "shared": 0,
+    "windows_ldg": [
+      0
+    ],
+    "barriers": 1,
+    "code": "ed30cb3e850595affb223b9416811736b4dbd19d0d7326940c387f92f6b3b800"
+  },
+  "volatile_w1_adjacent": {
+    "regs": 30,
+    "spills": 0,
+    "shared": 0,
+    "windows_ldg": [
+      0
+    ],
+    "barriers": 1,
+    "code": "cbb06a18954aa90b86025496e088dc718db41b6c1091c0bbaf71150662c03e56"
+  },
+  "volatile_w1_split": {
+    "regs": 30,
+    "spills": 0,
+    "shared": 0,
+    "windows_ldg": [
+      8
+    ],
+    "barriers": 1,
+    "code": "b5bcc80d1ccf2242f687bee093b43b8e5d511b0fd1a64861371c847be98f117e"
+  },
+  "volatile_w4_source": {
+    "regs": 23,
+    "spills": 0,
+    "shared": 0,
+    "windows_ldg": [
+      0
+    ],
+    "barriers": 1,
+    "code": "02d55100681050e83e6369116045dad92a3d93f0ab988c823a31d778469be6c7"
+  },
+  "volatile_w4_two_calls": {
+    "regs": 23,
+    "spills": 0,
+    "shared": 0,
+    "windows_ldg": [
+      0,
+      0
+    ],
+    "barriers": 2,
+    "code": "91efc4e03ebcad31c8012097d8f8a7a893c2b7f42dda352ee20019ea7f7c9428"
+  },
+  "volatile_w4_late": {
+    "regs": 22,
+    "spills": 0,
+    "shared": 0,
+    "windows_ldg": [
+      0
+    ],
+    "barriers": 1,
+    "code": "827e7425b991ef09ef04493b2b3bdd6fff44bbace7f81fcf90477b4c76cdc875"
+  },
+  "volatile_w4_replay": {
+    "regs": 23,
+    "spills": 0,
+    "shared": 0,
+    "windows_ldg": [
+      0
+    ],
+    "barriers": 1,
+    "code": "02d55100681050e83e6369116045dad92a3d93f0ab988c823a31d778469be6c7"
+  },
+  "volatile_w4_adjacent": {
+    "regs": 23,
+    "spills": 0,
+    "shared": 0,
+    "windows_ldg": [
+      0
+    ],
+    "barriers": 1,
+    "code": "cf728d63a6dbecf1aa02e23be97084fcb8e36c0010c9ac128ad763f928582113"
+  },
+  "volatile_w4_split": {
+    "regs": 22,
+    "spills": 0,
+    "shared": 0,
+    "windows_ldg": [
+      2
+    ],
+    "barriers": 1,
+    "code": "c3d9729984164ea28f7d82cb842248bc937e1bb158a4ac9031f68993b4af631f"
+  },
+  "paired_r1_w1": {
+    "regs": 35,
+    "spills": 0,
+    "shared": 0,
+    "windows_ldg": [],
+    "barriers": 0,
+    "code": "0c502d5be3351d142ecbb8b67ae8485482eb5a77085674b11d49f2f9f7e6afaf"
+  },
+  "paired_r1_w4": {
+    "regs": 26,
+    "spills": 0,
+    "shared": 0,
+    "windows_ldg": [],
+    "barriers": 0,
+    "code": "59f09f3fb57531619dd701a470fec5ff1d4c4ab4228b8a508f849793bf676233"
+  },
+  "paired_r2_w2": {
+    "regs": 34,
+    "spills": 0,
+    "shared": 0,
+    "windows_ldg": [],
+    "barriers": 0,
+    "code": "d96aa01f584239b47e817eab1b984a59cb1e3b7334271da49e1e36c0c2e3f707"
+  },
+  "paired_r4_w4": {
+    "regs": 34,
+    "spills": 0,
+    "shared": 0,
+    "windows_ldg": [],
+    "barriers": 0,
+    "code": "f962d31feda07caae9366198eaf27efe5c042488287a147a692d93fe863f287c"
+  },
+  "paired_r8_w4": {
+    "regs": 54,
+    "spills": 0,
+    "shared": 0,
+    "windows_ldg": [],
+    "barriers": 0,
+    "code": "6fb54ea39194af0247f00db3be7730a5a26be4b40cd678181a6a7c6a123f3393"
+  }
+}

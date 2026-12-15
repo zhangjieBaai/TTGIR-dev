@@ -1,0 +1,24 @@
+/root/TTGIR-dev/e16_fla/upstream/fla-src/fla/utils/hardware.py:62: UserWarning: Triton is not supported on current platform, roll back to CPU.
+  _cpu_device_warning()
+/root/TTGIR-dev/e16_fla/upstream/fla-src/fla/utils/hardware.py:164: UserWarning: Triton is not supported on current platform, roll back to CPU.
+  _cpu_device_warning()
+/root/TTGIR-dev/e16_fla/upstream/fla-src/fla/utils/hardware.py:164: UserWarning: Triton is not supported on current platform, roll back to CPU.
+  _cpu_device_warning()
+(16, 2, 2) 69632 REG:254 STACK:0
+(16, 2, 3) 129024 REG:255 STACK:8
+(16, 2, 4) 188416 REG:255 STACK:8
+(16, 4, 2) 118784 REG:106 STACK:0
+(16, 4, 3) 178176 REG:103 STACK:0
+(16, 4, 4) 237568 REG:118 STACK:0
+(32, 2, 2) 73728 REG:255 STACK:240
+(32, 2, 3) 135168 REG:255 STACK:160
+(32, 2, 4) 196608 REG:255 STACK:160
+(32, 4, 2) 122880 REG:152 STACK:0
+(32, 4, 3) 184320 REG:164 STACK:0
+(32, 4, 4) 245760 REG:170 STACK:0
+(64, 2, 2) 81920 REG:255 STACK:1192
+(64, 2, 3) 147456 REG:255 STACK:1000
+(64, 2, 4) 212992 REG:255 STACK:1000
+(64, 4, 2) 131072 REG:237 STACK:0
+(64, 4, 3) 196608 REG:237 STACK:0
+(64, 4, 4) 262144 REG:255 STACK:8

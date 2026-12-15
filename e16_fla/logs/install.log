@@ -1,0 +1,4 @@
+Collecting einops>=0.8
+  Downloading einops-0.8.2-py3-none-any.whl.metadata (13 kB)
+Collecting pytest>=8
+  Downloading pytest-9.2.0-py3-none-any.whl.metadata (7.9 kB)

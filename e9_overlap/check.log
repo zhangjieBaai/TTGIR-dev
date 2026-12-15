@@ -1,0 +1,9 @@
+#blocked = #ttg.blocked<{sizePerThread = [4, 4], threadsPerWarp = [4, 8], warpsPerCTA = [2, 1], order = [1, 0]}>
+#blocked1 = #ttg.linear<{register = [[1, 0], [2, 0], [0, 1], [0, 2]], lane = [[0, 4], [0, 8], [0, 16], [4, 0], [8, 0]], warp = [[16, 0]], block = []}>
+#loc = loc("/root/TTGIR-dev/e9_overlap/run.py":21:0)
+#loc34 = loc("x"(#loc))
+#loc35 = loc("y"(#loc))
+#loc36 = loc("n"(#loc))
+module attr
+0
+['\tld.global.v2.b32 { %r1, %r2 }, [ %rd1 + 0 ];', '\tld.global.v2.b32 { %r3, %r4 }, [ %rd2 + 0 ];', '\tld.global.v2.b32 { %r5, %r6 }, [ %rd3 + 0 ];', '\tld.global.v2.b32 { %r7, %r8 }, [ %rd4 + 0 ];', '\tld.global.v2.b32 { %r9, %r10 }, [ %rd5 + 0 ];', '\tld.global.v2.b32 { %r11, %r12 }, [ %rd6 + 0 ];', '\tld.global.v2.b32 { %r13, %r14 }, [ %rd7 + 0 ];', '\tld.global.v2.b32 { %r15, %r16 }, [ %rd8 + 0 ];', '\tst.global.v2.b32 [ %rd9 + 0 ], { %r17, %r18 };', '\tst.global.v2.b32 [ %rd10 + 0 ], { %r19, %r20 };', '\tst.global.v2.b32 [ %rd11 + 0 ], { %r21, %r22 };', '\tst.global.v2.b32 [ %rd12 + 0 ], { %r23, %r24 };']

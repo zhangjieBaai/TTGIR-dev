@@ -1,0 +1,15 @@
+--- parent.ttgir
++++ stay_4_1_1.ttgir
+@@ -54,11 +54,7 @@
+     %mid_29 = arith.truncf %mid_28 : tensor<64x64xf32, #linear> to tensor<64x64xbf16, #linear> loc(#loc45)
+     %0 = tt.splat %tmp : !tt.ptr<bf16> -> tensor<64x64x!tt.ptr<bf16>, #blocked1> loc(#loc18)
+     %1 = tt.addptr %0, %off_19 : tensor<64x64x!tt.ptr<bf16>, #blocked1>, tensor<64x64xi32, #blocked1> loc(#loc18)
+-    %2 = ttg.convert_layout %mid_29 : tensor<64x64xbf16, #linear> -> tensor<64x64xbf16, #blocked1> loc(#loc19)
+-    tt.store %1, %2 : tensor<64x64x!tt.ptr<bf16>, #blocked1> loc(#loc19)
+-    gpu.barrier loc(#loc20)
+-    %mid_30 = tt.load %1 : tensor<64x64x!tt.ptr<bf16>, #blocked1> loc(#loc46)
+-    %mid_31 = ttg.local_alloc %mid_30 : (tensor<64x64xbf16, #blocked1>) -> !ttg.memdesc<64x64xbf16, #shared, #smem> loc(#loc46)
++    %mid_31 = ttg.local_alloc %mid_29 : (tensor<64x64xbf16, #linear>) -> !ttg.memdesc<64x64xbf16, #shared, #smem> loc(#loc46)
+     tle.wgmma_shared_operand_fence %d, %mid_31 {bCluster = false} : !ttg.memdesc<64x64xbf16, #shared1, #smem>, !ttg.memdesc<64x64xbf16, #shared, #smem> loc(#loc47)
+     %d_32 = ttng.warp_group_dot %d, %mid_31, %cst_1 : !ttg.memdesc<64x64xbf16, #shared1, #smem> * !ttg.memdesc<64x64xbf16, #shared, #smem> -> tensor<64x64xf32, #mma> loc(#loc47)
+     %3 = tt.splat %dak : !tt.ptr<f32> -> tensor<64x64x!tt.ptr<f32>, #blocked> loc(#loc23)

@@ -1,0 +1,36 @@
+[
+  {
+    "regs": 30,
+    "spills": 0,
+    "shared": 0,
+    "windows_ldg": [
+      8
+    ],
+    "barriers": 1,
+    "code": "7ceab7856d6f446f0efd13ee0c4d8e71db4c06d2a68673062fce69a0c1428082",
+    "same_as_split": true,
+    "warps": 1,
+    "errors": [
+      1.5800028663193189e-07,
+      4.324324294202597e-07,
+      4.7358462218483055e-07
+    ]
+  },
+  {
+    "regs": 22,
+    "spills": 0,
+    "shared": 0,
+    "windows_ldg": [
+      2
+    ],
+    "barriers": 1,
+    "code": "9797fc7bddd7340ac36cbe363cede94cd68d262bb3522196b9bb4ce618350fce",
+    "same_as_split": true,
+    "warps": 4,
+    "errors": [
+      1.5800028663193189e-07,
+      4.324324294202597e-07,
+      4.7358462218483055e-07
+    ]
+  }
+]

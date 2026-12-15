@@ -1,0 +1,38 @@
+{
+  "src_64_64_32_4_1": {
+    "commit": 2,
+    "wait": 2,
+    "mma": 4,
+    "depbar": 2,
+    "hgmma": 4,
+    "shared": 16384,
+    "code": "9241f578b67cf20bf93717d12475aa35d042804c578aa9fce45ae54ece80536e"
+  },
+  "replay_64_64_32_4_1": {
+    "commit": 2,
+    "wait": 2,
+    "mma": 4,
+    "depbar": 2,
+    "hgmma": 4,
+    "shared": 16384,
+    "code": "9241f578b67cf20bf93717d12475aa35d042804c578aa9fce45ae54ece80536e"
+  },
+  "split_64_64_32_4_1": {
+    "commit": 2,
+    "wait": 1,
+    "mma": 4,
+    "depbar": 1,
+    "hgmma": 4,
+    "shared": 16384,
+    "code": "1b313475e90140b02ca5d19f888a02070cd51b85f8e939c7ddda45920fb32c83"
+  },
+  "merged_64_64_32_4_1": {
+    "commit": 1,
+    "wait": 1,
+    "mma": 4,
+    "depbar": 1,
+    "hgmma": 4,
+    "shared": 16384,
+    "code": "1b313475e90140b02ca5d19f888a02070cd51b85f8e939c7ddda45920fb32c83"
+  }
+}

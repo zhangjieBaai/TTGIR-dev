@@ -1,0 +1,222 @@
+{
+  "k3_32_1_0": {
+    "reg": 222,
+    "stack": 0,
+    "include": true
+  },
+  "split_32_1_0": {
+    "reg": 255,
+    "stack": 40,
+    "include": true
+  },
+  "k3_32_1_1": {
+    "reg": 255,
+    "stack": 24,
+    "include": true
+  },
+  "split_32_1_1": {
+    "reg": 255,
+    "stack": 48,
+    "include": true
+  },
+  "k3_32_2_0": {
+    "reg": 156,
+    "stack": 0,
+    "include": true
+  },
+  "split_32_2_0": {
+    "reg": 216,
+    "stack": 0,
+    "include": true
+  },
+  "k3_32_2_1": {
+    "reg": 222,
+    "stack": 0,
+    "include": true
+  },
+  "split_32_2_1": {
+    "reg": 219,
+    "stack": 0,
+    "include": true
+  },
+  "k3_32_4_0": {
+    "reg": 88,
+    "stack": 0,
+    "include": true
+  },
+  "split_32_4_0": {
+    "reg": 134,
+    "stack": 0,
+    "include": true
+  },
+  "k3_32_4_1": {
+    "reg": 80,
+    "stack": 0,
+    "include": true
+  },
+  "split_32_4_1": {
+    "reg": 128,
+    "stack": 0,
+    "include": true
+  },
+  "k3_32_8_0": {
+    "reg": 70,
+    "stack": 0,
+    "include": true
+  },
+  "split_32_8_0": {
+    "reg": 126,
+    "stack": 0,
+    "include": true
+  },
+  "k3_32_8_1": {
+    "reg": 70,
+    "stack": 0,
+    "include": true
+  },
+  "split_32_8_1": {
+    "reg": 124,
+    "stack": 0,
+    "include": true
+  },
+  "k3_64_2_0": {
+    "reg": 244,
+    "stack": 0,
+    "include": true
+  },
+  "split_64_2_0": {
+    "reg": 255,
+    "stack": 536,
+    "include": true
+  },
+  "k3_64_2_1": {
+    "reg": 255,
+    "stack": 336,
+    "include": true
+  },
+  "split_64_2_1": {
+    "reg": 168,
+    "stack": 1824,
+    "include": false
+  },
+  "k3_64_4_0": {
+    "reg": 114,
+    "stack": 0,
+    "include": true
+  },
+  "split_64_4_0": {
+    "reg": 255,
+    "stack": 0,
+    "include": true
+  },
+  "k3_64_4_1": {
+    "reg": 94,
+    "stack": 0,
+    "include": true
+  },
+  "split_64_4_1": {
+    "reg": 255,
+    "stack": 0,
+    "include": true
+  },
+  "k3_64_8_0": {
+    "reg": 82,
+    "stack": 0,
+    "include": true
+  },
+  "split_64_8_0": {
+    "reg": 241,
+    "stack": 0,
+    "include": true
+  },
+  "k3_64_8_1": {
+    "reg": 82,
+    "stack": 0,
+    "include": true
+  },
+  "split_64_8_1": {
+    "reg": 255,
+    "stack": 0,
+    "include": true
+  },
+  "k3_128_2_0": {
+    "reg": 255,
+    "stack": 792,
+    "include": true
+  },
+  "split_128_2_0": {
+    "reg": 255,
+    "stack": 2504,
+    "include": false
+  },
+  "k3_128_2_1": {
+    "reg": 255,
+    "stack": 2192,
+    "include": false
+  },
+  "split_128_2_1": {
+    "reg": 32,
+    "stack": 17200,
+    "include": false
+  },
+  "k3_128_4_0": {
+    "reg": 144,
+    "stack": 0,
+    "include": true
+  },
+  "split_128_4_0": {
+    "reg": 255,
+    "stack": 832,
+    "include": true
+  },
+  "k3_128_4_1": {
+    "reg": 128,
+    "stack": 0,
+    "include": true
+  },
+  "split_128_4_1": {
+    "reg": 255,
+    "stack": 984,
+    "include": true
+  },
+  "k3_128_8_0": {
+    "reg": 112,
+    "stack": 0,
+    "include": true
+  },
+  "split_128_8_0": {
+    "reg": 255,
+    "stack": 480,
+    "include": true
+  },
+  "k3_128_8_1": {
+    "reg": 94,
+    "stack": 0,
+    "include": true
+  },
+  "split_128_8_1": {
+    "reg": 255,
+    "stack": 856,
+    "include": true
+  },
+  "k3_128_16_0": {
+    "reg": 70,
+    "stack": 0,
+    "include": true
+  },
+  "split_128_16_0": {
+    "reg": 128,
+    "stack": 1016,
+    "include": true
+  },
+  "k3_128_16_1": {
+    "reg": 70,
+    "stack": 0,
+    "include": true
+  },
+  "split_128_16_1": {
+    "reg": 128,
+    "stack": 1144,
+    "include": true
+  }
+}

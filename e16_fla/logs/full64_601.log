@@ -1,0 +1,5 @@
+Detected NVIDIA Hopper (sm90) with Triton 3.7.0. Triton 3.9.0 or newer is recommended for Hopper and Blackwell. Please consider upgrading Triton.
+parent {'peak': 0.0009765625, 'relative_l2': 0.0040900735184550285} 157286400
+replay {'peak': 0.0009765625, 'relative_l2': 0.0040900735184550285} 157286400
+tri {'peak': 0.0009765625, 'relative_l2': 0.0040900735184550285} 157286400
+full [4, 512, 8, 64, 128] {'replay': 51.56800150871277, 'tri': 50.728000700473785, 'parent': 51.58400163054466}

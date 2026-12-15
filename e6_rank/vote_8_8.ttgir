@@ -1,0 +1,143 @@
+#blocked = #ttg.blocked<{sizePerThread = [1, 1], threadsPerWarp = [1, 32], warpsPerCTA = [8, 1], order = [1, 0]}>
+#blocked1 = #ttg.blocked<{sizePerThread = [1, 1, 1], threadsPerWarp = [1, 1, 32], warpsPerCTA = [1, 8, 1], order = [2, 1, 0]}>
+#loc = loc("/root/TTGIR-dev/e6_rank/rank_kernel.py":7:0)
+#loc1 = loc(unknown)
+#loc21 = loc("/root/TTGIR-dev/e6_rank/rank_kernel.py":14:19)
+#loc26 = loc("x"(#loc))
+#loc27 = loc("y"(#loc))
+#loc46 = loc("count"(#loc21))
+#loc48 = loc(callsite(#loc1 at #loc46))
+module attributes {"ttg.num-ctas" = 1 : i32, "ttg.num-warps" = 8 : i32, ttg.target = "cuda:90", "ttg.threads-per-warp" = 32 : i32} {
+  tt.func public @rank(%x: !tt.ptr<i32> {tt.divisibility = 16 : i32} loc("x"(#loc)), %y: !tt.ptr<i32> {tt.divisibility = 16 : i32} loc("y"(#loc))) attributes {noinline = false} {
+    %cst = arith.constant dense<32> : tensor<8x1xi32, #blocked> loc(#loc1)
+    %c8_i32 = arith.constant 8 : i32 loc(#loc1)
+    %row = tt.get_program_id x : i32 loc(#loc28)
+    %row_0 = arith.muli %row, %c8_i32 : i32 loc(#loc29)
+    %row_1 = tt.make_range {end = 8 : i32, start = 0 : i32} : tensor<8xi32, #ttg.slice<{dim = 1, parent = #blocked}>> loc(#loc30)
+    %row_2 = tt.splat %row_0 : i32 -> tensor<8xi32, #ttg.slice<{dim = 1, parent = #blocked}>> loc(#loc31)
+    %row_3 = arith.addi %row_2, %row_1 : tensor<8xi32, #ttg.slice<{dim = 1, parent = #blocked}>> loc(#loc31)
+    %idx = tt.expand_dims %row_3 {axis = 1 : i32} : tensor<8xi32, #ttg.slice<{dim = 1, parent = #blocked}>> -> tensor<8x1xi32, #blocked> loc(#loc32)
+    %idx_4 = arith.muli %idx, %cst : tensor<8x1xi32, #blocked> loc(#loc33)
+    %idx_5 = tt.make_range {end = 32 : i32, start = 0 : i32} : tensor<32xi32, #ttg.slice<{dim = 0, parent = #blocked}>> loc(#loc34)
+    %idx_6 = tt.make_range {end = 32 : i32, start = 0 : i32} : tensor<32xi32, #ttg.slice<{dim = 0, parent = #ttg.slice<{dim = 0, parent = #blocked1}>}>> loc(#loc34)
+    %idx_7 = tt.expand_dims %idx_5 {axis = 0 : i32} : tensor<32xi32, #ttg.slice<{dim = 0, parent = #blocked}>> -> tensor<1x32xi32, #blocked> loc(#loc34)
+    %idx_8 = tt.expand_dims %idx_6 {axis = 0 : i32} : tensor<32xi32, #ttg.slice<{dim = 0, parent = #ttg.slice<{dim = 0, parent = #blocked1}>}>> -> tensor<1x32xi32, #ttg.slice<{dim = 0, parent = #blocked1}>> loc(#loc34)
+    %idx_9 = tt.broadcast %idx_4 : tensor<8x1xi32, #blocked> -> tensor<8x32xi32, #blocked> loc(#loc35)
+    %idx_10 = tt.broadcast %idx_7 : tensor<1x32xi32, #blocked> -> tensor<8x32xi32, #blocked> loc(#loc35)
+    %idx_11 = arith.addi %idx_9, %idx_10 : tensor<8x32xi32, #blocked> loc(#loc35)
+    %a = tt.splat %x : !tt.ptr<i32> -> tensor<8x32x!tt.ptr<i32>, #blocked> loc(#loc36)
+    %a_12 = tt.addptr %a, %idx_11 : tensor<8x32x!tt.ptr<i32>, #blocked>, tensor<8x32xi32, #blocked> loc(#loc36)
+    %a_13 = tt.load %a_12 : tensor<8x32x!tt.ptr<i32>, #blocked> loc(#loc37)
+    %0 = "tt.map_elementwise"(%a_13) <{pack = 1 : i32}> ({
+    ^bb0(%id: i32):
+      %all = arith.constant -1 : i32
+      %z = arith.constant 0 : i32
+      %prefix0 = nvvm.read.ptx.sreg.lanemask.lt : i32
+      %bit0 = arith.constant 1 : i32
+      %v0 = arith.andi %id, %bit0 : i32
+      %p0 = arith.cmpi ne, %v0, %z : i32
+      %yes0 = nvvm.vote.sync ballot %all, %p0 -> i32
+      %no0 = arith.xori %yes0, %all : i32
+      %equal0 = arith.select %p0, %yes0, %no0 : i32
+      %prefix1 = arith.andi %prefix0, %equal0 : i32
+      %bit1 = arith.constant 2 : i32
+      %v1 = arith.andi %id, %bit1 : i32
+      %p1 = arith.cmpi ne, %v1, %z : i32
+      %yes1 = nvvm.vote.sync ballot %all, %p1 -> i32
+      %no1 = arith.xori %yes1, %all : i32
+      %equal1 = arith.select %p1, %yes1, %no1 : i32
+      %prefix2 = arith.andi %prefix1, %equal1 : i32
+      %bit2 = arith.constant 4 : i32
+      %v2 = arith.andi %id, %bit2 : i32
+      %p2 = arith.cmpi ne, %v2, %z : i32
+      %yes2 = nvvm.vote.sync ballot %all, %p2 -> i32
+      %no2 = arith.xori %yes2, %all : i32
+      %equal2 = arith.select %p2, %yes2, %no2 : i32
+      %prefix3 = arith.andi %prefix2, %equal2 : i32
+      %bit3 = arith.constant 8 : i32
+      %v3 = arith.andi %id, %bit3 : i32
+      %p3 = arith.cmpi ne, %v3, %z : i32
+      %yes3 = nvvm.vote.sync ballot %all, %p3 -> i32
+      %no3 = arith.xori %yes3, %all : i32
+      %equal3 = arith.select %p3, %yes3, %no3 : i32
+      %prefix4 = arith.andi %prefix3, %equal3 : i32
+      %bit4 = arith.constant 16 : i32
+      %v4 = arith.andi %id, %bit4 : i32
+      %p4 = arith.cmpi ne, %v4, %z : i32
+      %yes4 = nvvm.vote.sync ballot %all, %p4 -> i32
+      %no4 = arith.xori %yes4, %all : i32
+      %equal4 = arith.select %p4, %yes4, %no4 : i32
+      %prefix5 = arith.andi %prefix4, %equal4 : i32
+      %bit5 = arith.constant 32 : i32
+      %v5 = arith.andi %id, %bit5 : i32
+      %p5 = arith.cmpi ne, %v5, %z : i32
+      %yes5 = nvvm.vote.sync ballot %all, %p5 -> i32
+      %no5 = arith.xori %yes5, %all : i32
+      %equal5 = arith.select %p5, %yes5, %no5 : i32
+      %prefix6 = arith.andi %prefix5, %equal5 : i32
+      %bit6 = arith.constant 64 : i32
+      %v6 = arith.andi %id, %bit6 : i32
+      %p6 = arith.cmpi ne, %v6, %z : i32
+      %yes6 = nvvm.vote.sync ballot %all, %p6 -> i32
+      %no6 = arith.xori %yes6, %all : i32
+      %equal6 = arith.select %p6, %yes6, %no6 : i32
+      %prefix7 = arith.andi %prefix6, %equal6 : i32
+      %bit7 = arith.constant 128 : i32
+      %v7 = arith.andi %id, %bit7 : i32
+      %p7 = arith.cmpi ne, %v7, %z : i32
+      %yes7 = nvvm.vote.sync ballot %all, %p7 -> i32
+      %no7 = arith.xori %yes7, %all : i32
+      %equal7 = arith.select %p7, %yes7, %no7 : i32
+      %prefix8 = arith.andi %prefix7, %equal7 : i32
+      %cnt = math.ctpop %prefix8 : i32
+      tt.map_elementwise.return %cnt : i32
+    }) : (tensor<8x32xi32, #blocked>) -> tensor<8x32xi32, #blocked>
+    %1 = tt.splat %y : !tt.ptr<i32> -> tensor<8x32x!tt.ptr<i32>, #blocked> loc(#loc24)
+    %2 = tt.addptr %1, %idx_11 : tensor<8x32x!tt.ptr<i32>, #blocked>, tensor<8x32xi32, #blocked> loc(#loc24)
+    tt.store %2, %0 : tensor<8x32x!tt.ptr<i32>, #blocked> loc(#loc23)
+    tt.return loc(#loc25)
+  } loc(#loc)
+} loc(#loc)
+#loc2 = loc("/root/TTGIR-dev/e6_rank/rank_kernel.py":8:24)
+#loc3 = loc("/root/TTGIR-dev/e6_rank/rank_kernel.py":8:29)
+#loc4 = loc("/root/TTGIR-dev/e6_rank/rank_kernel.py":8:46)
+#loc5 = loc("/root/TTGIR-dev/e6_rank/rank_kernel.py":8:33)
+#loc6 = loc("/root/TTGIR-dev/e6_rank/rank_kernel.py":10:14)
+#loc7 = loc("/root/TTGIR-dev/e6_rank/rank_kernel.py":10:25)
+#loc8 = loc("/root/TTGIR-dev/e6_rank/rank_kernel.py":10:35)
+#loc9 = loc("/root/TTGIR-dev/e6_rank/rank_kernel.py":10:30)
+#loc10 = loc("/root/TTGIR-dev/e6_rank/rank_kernel.py":11:20)
+#loc11 = loc("/root/TTGIR-dev/e6_rank/rank_kernel.py":11:16)
+#loc12 = loc("/root/TTGIR-dev/e6_rank/rank_kernel.py":12:18)
+#loc13 = loc("/root/TTGIR-dev/e6_rank/rank_kernel.py":12:29)
+#loc14 = loc("/root/TTGIR-dev/e6_rank/rank_kernel.py":13:28)
+#loc15 = loc("/root/TTGIR-dev/e6_rank/rank_kernel.py":13:13)
+#loc16 = loc("/root/TTGIR-dev/e6_rank/rank_kernel.py":13:30)
+#loc17 = loc("/root/TTGIR-dev/e6_rank/rank_kernel.py":13:52)
+#loc18 = loc("/root/TTGIR-dev/e6_rank/rank_kernel.py":13:45)
+#loc19 = loc("/root/TTGIR-dev/e6_rank/rank_kernel.py":14:26)
+#loc20 = loc("/usr/local/lib/python3.12/dist-packages/triton/language/standard.py":315:36)
+#loc22 = loc("/usr/local/lib/python3.12/dist-packages/triton/language/standard.py":285:15)
+#loc23 = loc("/root/TTGIR-dev/e6_rank/rank_kernel.py":15:22)
+#loc24 = loc("/root/TTGIR-dev/e6_rank/rank_kernel.py":15:17)
+#loc25 = loc("/root/TTGIR-dev/e6_rank/rank_kernel.py":15:4)
+#loc28 = loc("row"(#loc2))
+#loc29 = loc("row"(#loc3))
+#loc30 = loc("row"(#loc4))
+#loc31 = loc("row"(#loc5))
+#loc32 = loc("idx"(#loc6))
+#loc33 = loc("idx"(#loc7))
+#loc34 = loc("idx"(#loc8))
+#loc35 = loc("idx"(#loc9))
+#loc36 = loc("a"(#loc10))
+#loc37 = loc("a"(#loc11))
+#loc38 = loc("before"(#loc12))
+#loc39 = loc("before"(#loc13))
+#loc40 = loc("hit"(#loc14))
+#loc41 = loc("hit"(#loc15))
+#loc42 = loc("hit"(#loc16))
+#loc43 = loc("hit"(#loc17))
+#loc44 = loc("hit"(#loc18))
+#loc45 = loc("count"(#loc19))
+#loc47 = loc(callsite(#loc20 at #loc46))
+#loc49 = loc(callsite(#loc22 at #loc47))

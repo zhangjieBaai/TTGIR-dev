@@ -1,0 +1,12 @@
+/root/TTGIR-dev/e16_fla/upstream/fla-src/fla/utils/hardware.py:62: UserWarning: Triton is not supported on current platform, roll back to CPU.
+  _cpu_device_warning()
+/root/TTGIR-dev/e16_fla/upstream/fla-src/fla/utils/hardware.py:164: UserWarning: Triton is not supported on current platform, roll back to CPU.
+  _cpu_device_warning()
+/root/TTGIR-dev/e16_fla/upstream/fla-src/fla/utils/hardware.py:164: UserWarning: Triton is not supported on current platform, roll back to CPU.
+  _cpu_device_warning()
+FLA /root/TTGIR-dev/e16_fla/upstream/fla-src/fla/ops/kda/chunk_fwd_h.py JIT chunk_kda_fwd_kernel_h_o
+k64_bv32_w2_s2 49152 {'tt.load ': 1, 'async_copy': 10, 'ttg.convert_layout': 2, 'tt.dot ': 4, 'ttng.warp_group_dot ': 0, 'ttg.local_alloc ': 8}
+k64_bv64_w4_s3 122880 {'tt.load ': 1, 'async_copy': 15, 'ttg.convert_layout': 1, 'tt.dot ': 0, 'ttng.warp_group_dot ': 4, 'ttg.local_alloc ': 8}
+k128_bv32_w4_s2 122880 {'tt.load ': 2, 'async_copy': 16, 'ttg.convert_layout': 1, 'tt.dot ': 0, 'ttng.warp_group_dot ': 7, 'ttg.local_alloc ': 12}
+k128_bv64_w4_s3 196608 {'tt.load ': 2, 'async_copy': 24, 'ttg.convert_layout': 1, 'tt.dot ': 0, 'ttng.warp_group_dot ': 7, 'ttg.local_alloc ': 12}
+k128_bv16_w2_s2 69632 {'tt.load ': 2, 'async_copy': 16, 'ttg.convert_layout': 3, 'tt.dot ': 7, 'ttng.warp_group_dot ': 0, 'ttg.local_alloc ': 12}

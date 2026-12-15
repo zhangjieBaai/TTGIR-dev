@@ -1,0 +1,98 @@
+{
+  "asmvote_8_8": {
+    "shared": 0,
+    "regs": 17,
+    "spill": 0,
+    "votes": 8,
+    "match": 0,
+    "code": "75161d2e48e58c788a0a19415e878be09b0374602afbeab4eaa45e1763999b4b"
+  },
+  "bits_16_2": {
+    "shared": 0,
+    "regs": 40,
+    "spill": 0,
+    "votes": 0,
+    "match": 0,
+    "code": "6a487c8565eb0c15292b8c98e12c306a86fb2db0383b857f1390468f7277252b"
+  },
+  "bits_8_1": {
+    "shared": 0,
+    "regs": 62,
+    "spill": 0,
+    "votes": 0,
+    "match": 0,
+    "code": "57f8c37ed7d604de896975557596c67907664fb82cd0514ea713c7cd15d6189a"
+  },
+  "bits_8_8": {
+    "shared": 0,
+    "regs": 15,
+    "spill": 0,
+    "votes": 0,
+    "match": 0,
+    "code": "fd1f57e6e277f5f6c0661a2d63da8f20ea1fae5098bd79539b229bfcefe840db"
+  },
+  "inline_8_8": {
+    "shared": 0,
+    "regs": 12,
+    "spill": 0,
+    "votes": 0,
+    "match": 1,
+    "code": "e3d9bc1d1b0b43c927a3e65bd826b4a08136d40bee72b7735e89a503928e2bfc"
+  },
+  "match_8_8": {
+    "shared": 0,
+    "regs": 12,
+    "spill": 0,
+    "votes": 0,
+    "match": 1,
+    "code": "e3d9bc1d1b0b43c927a3e65bd826b4a08136d40bee72b7735e89a503928e2bfc"
+  },
+  "rank_2_1": {
+    "shared": 128,
+    "regs": 56,
+    "spill": 0,
+    "votes": 0,
+    "match": 0,
+    "code": "2d5b4fdd0fb66aa41abbb97b9ff304b75d7dfd335cf0c371d6f2d07bc0f35532"
+  },
+  "rank_8_8": {
+    "shared": 1024,
+    "regs": 48,
+    "spill": 0,
+    "votes": 0,
+    "match": 0,
+    "code": "0cc87f16e0b66511f40e154c69691c028baaaf97a54351795aa70f069a693acc"
+  },
+  "replay_8_8": {
+    "shared": 1024,
+    "regs": 48,
+    "spill": 0,
+    "votes": 0,
+    "match": 0,
+    "code": "0cc87f16e0b66511f40e154c69691c028baaaf97a54351795aa70f069a693acc"
+  },
+  "serial_4_1": {
+    "shared": 0,
+    "regs": 63,
+    "spill": 0,
+    "votes": 0,
+    "match": 0,
+    "code": "8614cdeb928efa28f964ea5e737f1d2a3fcb4f685c255b75427488300deb56f1"
+  },
+  "serial_8_4": {
+    "shared": 0,
+    "regs": 32,
+    "spill": 0,
+    "votes": 0,
+    "match": 0,
+    "code": "9b3c5f513035819f83ae0eb2e3358c428b42427288cd89f4603892f668a23f6e"
+  },
+  "vote_8_8": {
+    "shared": 0,
+    "regs": 15,
+    "spill": 0,
+    "votes": 8,
+    "match": 0,
+    "code": "ee38d19135c7e9e4b71939210ad7e35abcb26974eaada6a8384f4b7081d0d591"
+  }
+}

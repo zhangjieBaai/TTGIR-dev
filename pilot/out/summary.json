@@ -1,0 +1,71 @@
+[
+  {
+    "name": "source",
+    "shared_bytes": 64,
+    "BAR": 2,
+    "SHFL": 22,
+    "LDS": 5,
+    "STS": 5,
+    "LDG": 5
+  },
+  {
+    "name": "w1x4_convert",
+    "shared_bytes": 64,
+    "BAR": 2,
+    "SHFL": 22,
+    "LDS": 5,
+    "STS": 5,
+    "LDG": 5,
+    "same_code_as_source": true
+  },
+  {
+    "name": "w1x4_direct",
+    "shared_bytes": 64,
+    "BAR": 2,
+    "SHFL": 22,
+    "LDS": 5,
+    "STS": 5,
+    "LDG": 5,
+    "same_code_as_source": true
+  },
+  {
+    "name": "w2x2_convert",
+    "shared_bytes": 2048,
+    "BAR": 4,
+    "SHFL": 11,
+    "LDS": 5,
+    "STS": 4,
+    "LDG": 5,
+    "same_code_as_source": false
+  },
+  {
+    "name": "w2x2_direct",
+    "shared_bytes": 32,
+    "BAR": 2,
+    "SHFL": 11,
+    "LDS": 3,
+    "STS": 3,
+    "LDG": 6,
+    "same_code_as_source": false
+  },
+  {
+    "name": "w4x1_convert",
+    "shared_bytes": 2048,
+    "BAR": 1,
+    "SHFL": 5,
+    "LDS": 4,
+    "STS": 1,
+    "LDG": 5,
+    "same_code_as_source": false
+  },
+  {
+    "name": "w4x1_direct",
+    "shared_bytes": 0,
+    "BAR": 0,
+    "SHFL": 5,
+    "LDS": 0,
+    "STS": 0,
+    "LDG": 8,
+    "same_code_as_source": false
+  }
+]

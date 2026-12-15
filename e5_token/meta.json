@@ -1,0 +1,92 @@
+{
+  "gluon": {
+    "code": "c7984bdf58698dc62d827dad687c82eca8f1007402fc6ab70810e19df0d2ae11",
+    "regs": 26,
+    "smem": 4096,
+    "copies": [
+      "cp.async.ca.shared.global [ %r1 + 0 ], [ %rd1 + 0 ], 0x4, 0x4;",
+      "cp.async.ca.shared.global [ %r2 + 0 ], [ %rd2 + 0 ], 0x4, 0x4;",
+      "cp.async.ca.shared.global [ %r3 + 0 ], [ %rd3 + 0 ], 0x4, 0x4;",
+      "cp.async.ca.shared.global [ %r4 + 0 ], [ %rd4 + 0 ], 0x4, 0x4;",
+      "cp.async.ca.shared.global [ %r5 + 0 ], [ %rd5 + 0 ], 0x4, 0x4;",
+      "cp.async.ca.shared.global [ %r6 + 0 ], [ %rd6 + 0 ], 0x4, 0x4;",
+      "cp.async.ca.shared.global [ %r7 + 0 ], [ %rd7 + 0 ], 0x4, 0x4;",
+      "cp.async.ca.shared.global [ %r8 + 0 ], [ %rd8 + 0 ], 0x4, 0x4;",
+      "cp.async.commit_group;",
+      "cp.async.wait_group \t0;"
+    ],
+    "ldgsts": 8
+  },
+  "hint": {
+    "code": "bd4f8ffb212bb387f4ce1cb0110c101a3dc5676ccf392be1a3571c7ab1eb28b8",
+    "regs": 22,
+    "smem": 4096,
+    "copies": [
+      "cp.async.cg.shared.global [ %r1 + 0 ], [ %rd1 + 0 ], 0x10, 0x10;",
+      "cp.async.cg.shared.global [ %r2 + 0 ], [ %rd2 + 0 ], 0x10, 0x10;",
+      "cp.async.commit_group;",
+      "cp.async.wait_group \t0;"
+    ],
+    "ldgsts": 2
+  },
+  "replay": {
+    "code": "c7984bdf58698dc62d827dad687c82eca8f1007402fc6ab70810e19df0d2ae11",
+    "regs": 26,
+    "smem": 4096,
+    "copies": [
+      "cp.async.ca.shared.global [ %r1 + 0 ], [ %rd1 + 0 ], 0x4, 0x4;",
+      "cp.async.ca.shared.global [ %r2 + 0 ], [ %rd2 + 0 ], 0x4, 0x4;",
+      "cp.async.ca.shared.global [ %r3 + 0 ], [ %rd3 + 0 ], 0x4, 0x4;",
+      "cp.async.ca.shared.global [ %r4 + 0 ], [ %rd4 + 0 ], 0x4, 0x4;",
+      "cp.async.ca.shared.global [ %r5 + 0 ], [ %rd5 + 0 ], 0x4, 0x4;",
+      "cp.async.ca.shared.global [ %r6 + 0 ], [ %rd6 + 0 ], 0x4, 0x4;",
+      "cp.async.ca.shared.global [ %r7 + 0 ], [ %rd7 + 0 ], 0x4, 0x4;",
+      "cp.async.ca.shared.global [ %r8 + 0 ], [ %rd8 + 0 ], 0x4, 0x4;",
+      "cp.async.commit_group;",
+      "cp.async.wait_group \t0;"
+    ],
+    "ldgsts": 8
+  },
+  "tokens": {
+    "code": "c7984bdf58698dc62d827dad687c82eca8f1007402fc6ab70810e19df0d2ae11",
+    "regs": 26,
+    "smem": 4096,
+    "copies": [
+      "cp.async.ca.shared.global [ %r1 + 0 ], [ %rd1 + 0 ], 0x4, 0x4;",
+      "cp.async.ca.shared.global [ %r2 + 0 ], [ %rd2 + 0 ], 0x4, 0x4;",
+      "cp.async.ca.shared.global [ %r3 + 0 ], [ %rd3 + 0 ], 0x4, 0x4;",
+      "cp.async.ca.shared.global [ %r4 + 0 ], [ %rd4 + 0 ], 0x4, 0x4;",
+      "cp.async.ca.shared.global [ %r5 + 0 ], [ %rd5 + 0 ], 0x4, 0x4;",
+      "cp.async.ca.shared.global [ %r6 + 0 ], [ %rd6 + 0 ], 0x4, 0x4;",
+      "cp.async.ca.shared.global [ %r7 + 0 ], [ %rd7 + 0 ], 0x4, 0x4;",
+      "cp.async.ca.shared.global [ %r8 + 0 ], [ %rd8 + 0 ], 0x4, 0x4;",
+      "cp.async.commit_group;",
+      "cp.async.wait_group \t0;"
+    ],
+    "ldgsts": 8
+  },
+  "vec": {
+    "code": "bd4f8ffb212bb387f4ce1cb0110c101a3dc5676ccf392be1a3571c7ab1eb28b8",
+    "regs": 22,
+    "smem": 4096,
+    "copies": [
+      "cp.async.cg.shared.global [ %r1 + 0 ], [ %rd1 + 0 ], 0x10, 0x10;",
+      "cp.async.cg.shared.global [ %r2 + 0 ], [ %rd2 + 0 ], 0x10, 0x10;",
+      "cp.async.commit_group;",
+      "cp.async.wait_group \t0;"
+    ],
+    "ldgsts": 2
+  },
+  "both": {
+    "code": "bd4f8ffb212bb387f4ce1cb0110c101a3dc5676ccf392be1a3571c7ab1eb28b8",
+    "regs": 22,
+    "smem": 4096,
+    "copies": [
+      "cp.async.cg.shared.global [ %r1 + 0 ], [ %rd1 + 0 ], 0x10, 0x10;",
+      "cp.async.cg.shared.global [ %r2 + 0 ], [ %rd2 + 0 ], 0x10, 0x10;",
+      "cp.async.commit_group;",
+      "cp.async.wait_group \t0;"
+    ],
+    "ldgsts": 2
+  }
+}

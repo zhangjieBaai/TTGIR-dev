@@ -1,0 +1,11 @@
+/root/TTGIR-dev/e16_fla/upstream/fla-src/fla/utils/hardware.py:62: UserWarning: Triton is not supported on current platform, roll back to CPU.
+  _cpu_device_warning()
+/root/TTGIR-dev/e16_fla/upstream/fla-src/fla/utils/hardware.py:164: UserWarning: Triton is not supported on current platform, roll back to CPU.
+  _cpu_device_warning()
+/root/TTGIR-dev/e16_fla/upstream/fla-src/fla/utils/hardware.py:164: UserWarning: Triton is not supported on current platform, roll back to CPU.
+  _cpu_device_warning()
+replay 147456 20
+swizzle 147456 20
+group 147456 4
+tri 143360 20
+both 143360 4

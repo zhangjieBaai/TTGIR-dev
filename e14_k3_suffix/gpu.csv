@@ -1,0 +1,6 @@
+index, name, memory.free [MiB], utilization.gpu [%], power.draw [W]
+0, NVIDIA H100 80GB HBM3, 3260 MiB, 22 %, 205.17 W
+index, name, memory.free [MiB], utilization.gpu [%], power.draw [W]
+0, NVIDIA H100 80GB HBM3, 3260 MiB, 22 %, 203.62 W
+index, name, memory.free [MiB], utilization.gpu [%], power.draw [W]
+0, NVIDIA H100 80GB HBM3, 3260 MiB, 21 %, 291.53 W

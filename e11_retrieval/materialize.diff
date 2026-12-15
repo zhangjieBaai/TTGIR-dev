@@ -1,0 +1,52 @@
+--- replay_4096_32_3.ttgir
++++ private_4096_32_3.ttgir
+@@ -44,6 +44,8 @@
+     %v_10 = tt.broadcast %v_9 : tensor<1x16xi32, #blocked> -> tensor<4096x16xi32, #blocked> loc(#loc84)
+     %score_11 = tt.expand_dims %qv_8 {axis = 0 : i32} : tensor<16xf32, #ttg.slice<{dim = 0, parent = #blocked}>> -> tensor<1x16xf32, #blocked> loc(#loc85)
+     %score_12 = tt.broadcast %score_11 : tensor<1x16xf32, #blocked> -> tensor<4096x16xf32, #blocked> loc(#loc86)
++    %cache = ttg.global_scratch_alloc {alignment = 128 : i32, nbytes = 262144 : i32} : !tt.ptr<f32>
++    %cacheBase = tt.splat %cache : !tt.ptr<f32> -> tensor<4096x!tt.ptr<f32>, #ttg.slice<{dim = 1, parent = #blocked}>>
+     %best = scf.for %best_15 = %c0_i32 to %c16_i32 step %c1_i32 iter_args(%best_16 = %cst_2) -> (tensor<4096xf32, #ttg.slice<{dim = 1, parent = #blocked}>>)  : i32 {
+       %score_17 = arith.muli %best_15, %c4096_i32 : i32 loc(#loc63)
+       %score_18 = arith.addi %score, %score_17 : i32 loc(#loc64)
+@@ -62,6 +64,10 @@
+         %score_33 = arith.addf %score_31, %score_32 : f32 loc(#loc110)
+         tt.reduce.return %score_33 : f32 loc(#loc105)
+       }) : (tensor<4096x16xf32, #blocked>) -> tensor<4096xf32, #ttg.slice<{dim = 1, parent = #blocked}>> loc(#loc105)
++      %wr0 = tt.splat %score_17 : i32 -> tensor<4096xi32, #ttg.slice<{dim = 1, parent = #blocked}>>
++      %wr1 = arith.addi %wr0, %i : tensor<4096xi32, #ttg.slice<{dim = 1, parent = #blocked}>>
++      %wr2 = tt.addptr %cacheBase, %wr1 : tensor<4096x!tt.ptr<f32>, #ttg.slice<{dim = 1, parent = #blocked}>>, tensor<4096xi32, #ttg.slice<{dim = 1, parent = #blocked}>>
++      tt.store %wr2, %score_29 : tensor<4096x!tt.ptr<f32>, #ttg.slice<{dim = 1, parent = #blocked}>>
+       %best_30 = arith.maxnumf %best_16, %score_29 : tensor<4096xf32, #ttg.slice<{dim = 1, parent = #blocked}>> loc(#loc69)
+       scf.yield %best_30 : tensor<4096xf32, #ttg.slice<{dim = 1, parent = #blocked}>> loc(#loc29)
+     } loc(#loc62)
+@@ -72,24 +78,13 @@
+     }) : (tensor<4096xf32, #ttg.slice<{dim = 1, parent = #blocked}>>) -> f32 loc(#loc93)
+     %cutoff_13 = arith.subf %cutoff, %cst_0 : f32 loc(#loc71)
+     %counts = tt.splat %cutoff_13 : f32 -> tensor<4096xf32, #ttg.slice<{dim = 1, parent = #blocked}>> loc(#loc72)
++    gpu.barrier
+     %counts_14 = scf.for %counts_15 = %c0_i32 to %c16_i32 step %c1_i32 iter_args(%counts_16 = %cst_1) -> (tensor<4096xi32, #ttg.slice<{dim = 1, parent = #blocked}>>)  : i32 {
+       %again = arith.muli %counts_15, %c4096_i32 : i32 loc(#loc74)
+-      %again_17 = arith.addi %score, %again : i32 loc(#loc75)
+-      %i_18 = tt.splat %again_17 : i32 -> tensor<4096xi32, #ttg.slice<{dim = 1, parent = #blocked}>> loc(#loc95)
+-      %i_19 = arith.addi %i_18, %i : tensor<4096xi32, #ttg.slice<{dim = 1, parent = #blocked}>> loc(#loc95)
+-      %v_20 = tt.expand_dims %i_19 {axis = 1 : i32} : tensor<4096xi32, #ttg.slice<{dim = 1, parent = #blocked}>> -> tensor<4096x1xi32, #blocked> loc(#loc96)
+-      %v_21 = arith.muli %v_20, %cst : tensor<4096x1xi32, #blocked> loc(#loc97)
+-      %v_22 = tt.addptr %v, %v_21 : tensor<4096x1x!tt.ptr<f16>, #blocked>, tensor<4096x1xi32, #blocked> loc(#loc98)
+-      %v_23 = tt.broadcast %v_22 : tensor<4096x1x!tt.ptr<f16>, #blocked> -> tensor<4096x16x!tt.ptr<f16>, #blocked> loc(#loc99)
+-      %v_24 = tt.addptr %v_23, %v_10 : tensor<4096x16x!tt.ptr<f16>, #blocked>, tensor<4096x16xi32, #blocked> loc(#loc99)
+-      %v_25 = tt.load %v_24 : tensor<4096x16x!tt.ptr<f16>, #blocked> loc(#loc100)
+-      %again_26 = arith.extf %v_25 : tensor<4096x16xf16, #blocked> to tensor<4096x16xf32, #blocked> loc(#loc101)
+-      %again_27 = arith.mulf %again_26, %score_12 : tensor<4096x16xf32, #blocked> loc(#loc102)
+-      %again_28 = "tt.reduce"(%again_27) <{axis = 1 : i32}> ({
+-      ^bb0(%again_32: f32 loc(callsite(#loc1 at #loc103)), %again_33: f32 loc(callsite(#loc1 at #loc103))):
+-        %again_34 = arith.addf %again_32, %again_33 : f32 loc(#loc111)
+-        tt.reduce.return %again_34 : f32 loc(#loc108)
+-      }) : (tensor<4096x16xf32, #blocked>) -> tensor<4096xf32, #ttg.slice<{dim = 1, parent = #blocked}>> loc(#loc108)
++      %rd0 = tt.splat %again : i32 -> tensor<4096xi32, #ttg.slice<{dim = 1, parent = #blocked}>>
++      %rd1 = arith.addi %rd0, %i : tensor<4096xi32, #ttg.slice<{dim = 1, parent = #blocked}>>
++      %rd2 = tt.addptr %cacheBase, %rd1 : tensor<4096x!tt.ptr<f32>, #ttg.slice<{dim = 1, parent = #blocked}>>, tensor<4096xi32, #ttg.slice<{dim = 1, parent = #blocked}>>
++      %again_28 = tt.load %rd2 : tensor<4096x!tt.ptr<f32>, #ttg.slice<{dim = 1, parent = #blocked}>>
+       %counts_29 = arith.cmpf oge, %again_28, %counts : tensor<4096xf32, #ttg.slice<{dim = 1, parent = #blocked}>> loc(#loc72)
+       %counts_30 = arith.extui %counts_29 : tensor<4096xi1, #ttg.slice<{dim = 1, parent = #blocked}>> to tensor<4096xi32, #ttg.slice<{dim = 1, parent = #blocked}>> loc(#loc77)
+       %counts_31 = arith.addi %counts_16, %counts_30 : tensor<4096xi32, #ttg.slice<{dim = 1, parent = #blocked}>> loc(#loc78)

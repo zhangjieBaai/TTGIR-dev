@@ -1,0 +1,325 @@
+{
+  "seed": 817,
+  "torch": "2.11.0+cu130",
+  "triton": "3.6.0",
+  "device": "name, uuid, driver_version, memory.used [MiB], utilization.gpu [%], clocks.current.sm [MHz], power.draw [W]\nNVIDIA H100 80GB HBM3, GPU-891abe27-275f-e39b-79ec-dbc9bc3ba6b2, 580.126.20, 42969 MiB, 0 %, 1830 MHz, 122.18 W",
+  "tiny": {
+    "exact": 18
+  },
+  "meta": {
+    "base": {
+      "shared": 4104,
+      "scratch": 256,
+      "registers": 26,
+      "spills": 0,
+      "hash": "eb466e6378ef46a458313aa1a07a7f024c2e70bbe74ecc85dee965127ac426c9",
+      "ptx_wait": 2,
+      "ptx_tma": 2
+    },
+    "cse": {
+      "shared": 4104,
+      "scratch": 128,
+      "registers": 26,
+      "spills": 0,
+      "hash": "fb7d2e8a76d4d610cc62007d1603f529b04c1c0c6258157db5ba39f90ca2c6b0",
+      "ptx_wait": 2,
+      "ptx_tma": 2
+    },
+    "manual": {
+      "shared": 4104,
+      "scratch": 128,
+      "registers": 26,
+      "spills": 0,
+      "hash": "fb7d2e8a76d4d610cc62007d1603f529b04c1c0c6258157db5ba39f90ca2c6b0",
+      "ptx_wait": 2,
+      "ptx_tma": 2
+    },
+    "replay": {
+      "shared": 4104,
+      "scratch": 256,
+      "registers": 26,
+      "spills": 0,
+      "hash": "eb466e6378ef46a458313aa1a07a7f024c2e70bbe74ecc85dee965127ac426c9",
+      "ptx_wait": 2,
+      "ptx_tma": 2
+    },
+    "single": {
+      "shared": 4104,
+      "scratch": 128,
+      "registers": 26,
+      "spills": 0,
+      "hash": "0caa159cb05a02b92fddab7334ac02d8666e3bb999eb46f6c031b2c7e9003e6f",
+      "ptx_wait": 2,
+      "ptx_tma": 2
+    },
+    "overlap": {
+      "shared": 8200,
+      "scratch": 256,
+      "registers": 23,
+      "spills": 0,
+      "hash": "f322fe5f0ebc4ea7bf65cb37bd8bf9255d3d9b68ed143b28984a59d0315202d9",
+      "ptx_wait": 1,
+      "ptx_tma": 2
+    },
+    "both": {
+      "shared": 8200,
+      "scratch": 128,
+      "registers": 23,
+      "spills": 0,
+      "hash": "3880a54d07e4d1c36038d927ddb1fd29c1962962fa6e340f951688cd57f91c82",
+      "ptx_wait": 1,
+      "ptx_tma": 2
+    },
+    "gluon": {
+      "shared": 8200,
+      "scratch": 128,
+      "registers": 23,
+      "spills": 0,
+      "hash": "9c6c679a16fec6b2b124140e6b22067c55d3d54f906a94c926276e0e0cc5a68b",
+      "ptx_wait": 1,
+      "ptx_tma": 2
+    },
+    "tma_m16_w2": {
+      "shared": 2056,
+      "scratch": 128,
+      "registers": 26,
+      "spills": 0,
+      "hash": "070da62eb3a5ed6a442a8bfdddbf6a2646b7163fe46b0c9605204863108383f9",
+      "ptx_wait": 2,
+      "ptx_tma": 2
+    },
+    "direct_m16_w2": {
+      "shared": 0,
+      "scratch": 0,
+      "registers": 26,
+      "spills": 0,
+      "hash": "3074e560bb8eeaef52a3d84bb34457464bfc585ddb050f6ed3a1cf5222f1ede3",
+      "ptx_wait": 0,
+      "ptx_tma": 0
+    },
+    "tma_m32_w2": {
+      "shared": 4104,
+      "scratch": 128,
+      "registers": 30,
+      "spills": 0,
+      "hash": "01f20652a165560233762617337a00e7d86faf8729c0e63894939fede42edd1a",
+      "ptx_wait": 2,
+      "ptx_tma": 2
+    },
+    "direct_m32_w2": {
+      "shared": 0,
+      "scratch": 0,
+      "registers": 34,
+      "spills": 0,
+      "hash": "4765a778358b1eb634116471c89658548faac9368848e1f72233ca2a62635657",
+      "ptx_wait": 0,
+      "ptx_tma": 0
+    },
+    "tma_m64_w4": {
+      "shared": 8200,
+      "scratch": 128,
+      "registers": 30,
+      "spills": 0,
+      "hash": "f78c1ccfbf6bc7bdda258a457904c2a540e8bc7d56a69438c6124d7baffeecfb",
+      "ptx_wait": 2,
+      "ptx_tma": 2
+    },
+    "direct_m64_w4": {
+      "shared": 0,
+      "scratch": 0,
+      "registers": 34,
+      "spills": 0,
+      "hash": "950c927c828cb74c8535638167ec8089c59e5dba176cb83002246d9eb53fe7a5",
+      "ptx_wait": 0,
+      "ptx_tma": 0
+    },
+    "tma_m64_w8": {
+      "shared": 8200,
+      "scratch": 128,
+      "registers": 26,
+      "spills": 0,
+      "hash": "39ce72ec95cdc1aec60c66781e8c5b908f80230959c71c52a1d2e363770205aa",
+      "ptx_wait": 2,
+      "ptx_tma": 2
+    },
+    "direct_m64_w8": {
+      "shared": 0,
+      "scratch": 0,
+      "registers": 26,
+      "spills": 0,
+      "hash": "179d2b43314e9ae856b664b5c048ed1ef3f0280b4b30263922768bda6f59278c",
+      "ptx_wait": 0,
+      "ptx_tma": 0
+    },
+    "tma_m128_w4": {
+      "shared": 16392,
+      "scratch": 128,
+      "registers": 48,
+      "spills": 0,
+      "hash": "1171436724968ea2fc00da76e7413b0c78e9a1e39a258660302eb50192b81908",
+      "ptx_wait": 2,
+      "ptx_tma": 2
+    },
+    "direct_m128_w4": {
+      "shared": 0,
+      "scratch": 0,
+      "registers": 52,
+      "spills": 0,
+      "hash": "d405ed60fc766993047f4cfe15afe3ba03fd5964aad3b35d2e7ee6c93b35e502",
+      "ptx_wait": 0,
+      "ptx_tma": 0
+    }
+  },
+  "points": {
+    "8192": {
+      "tune": {
+        "repeats": 1920,
+        "us": [
+          {
+            "manual": 2.9080832997957864,
+            "tma_m16_w2": 3.440266599257787,
+            "direct_m64_w8": 1.5308000147342682,
+            "tma_m64_w4": 2.7414833505948386,
+            "direct_m128_w4": 1.8393332759539287,
+            "tma_m128_w4": 2.9582167665163674,
+            "direct_m64_w4": 1.6837167243162792,
+            "direct_m16_w2": 1.5100500235954921,
+            "tma_m64_w8": 2.744916578133901,
+            "tma_m32_w2": 2.8362832963466644,
+            "direct_m32_w2": 1.6351499905188878
+          },
+          {
+            "direct_m64_w4": 1.6830333818991978,
+            "tma_m64_w4": 2.7436832586924234,
+            "tma_m32_w2": 2.836500108242035,
+            "direct_m16_w2": 1.5114833911259968,
+            "tma_m16_w2": 3.4475999573866525,
+            "direct_m32_w2": 1.6355833659569423,
+            "direct_m128_w4": 1.842716708779335,
+            "manual": 2.912133435408274,
+            "tma_m64_w8": 2.7469334503014884,
+            "direct_m64_w8": 1.5321000168720882,
+            "tma_m128_w4": 2.962383379538854
+          },
+          {
+            "tma_m32_w2": 2.8370333214600882,
+            "direct_m32_w2": 1.6348666201035182,
+            "direct_m16_w2": 1.5131833652655284,
+            "direct_m128_w4": 1.8418499579032261,
+            "manual": 2.912433445453644,
+            "tma_m16_w2": 3.448366622130076,
+            "tma_m64_w4": 2.743300050497055,
+            "tma_m64_w8": 2.746566633383433,
+            "direct_m64_w4": 1.6868667056163151,
+            "direct_m64_w8": 1.5301667153835297,
+            "tma_m128_w4": 2.9611999789873757
+          },
+          {
+            "direct_m128_w4": 1.8441333125034969,
+            "direct_m64_w8": 1.5303333600362141,
+            "tma_m64_w4": 2.742316573858261,
+            "direct_m32_w2": 1.6361499826113384,
+            "manual": 2.9109500348567963,
+            "direct_m16_w2": 1.513800024986267,
+            "tma_m32_w2": 2.837183326482773,
+            "tma_m16_w2": 3.4521167476971946,
+            "tma_m64_w8": 2.7469334503014884,
+            "direct_m64_w4": 1.6862999647855759,
+            "tma_m128_w4": 2.960866689682007
+          },
+          {
+            "manual": 2.90936678647995,
+            "direct_m16_w2": 1.5141166746616364,
+            "direct_m32_w2": 1.6344832877318065,
+            "direct_m128_w4": 1.841333384315173,
+            "tma_m16_w2": 3.44884991645813,
+            "tma_m32_w2": 2.8382666409015656,
+            "direct_m64_w8": 1.531650001804034,
+            "direct_m64_w4": 1.683699960509936,
+            "tma_m128_w4": 2.96139990290006,
+            "tma_m64_w8": 2.7476832270622253,
+            "tma_m64_w4": 2.7440165479977927
+          }
+        ]
+      },
+      "tma": "tma_m64_w4",
+      "direct": "direct_m16_w2"
+    },
+    "262144": {
+      "tune": {
+        "repeats": 96,
+        "us": [
+          {
+            "direct_m32_w2": 34.690000116825104,
+            "direct_m64_w8": 34.57333395878474,
+            "direct_m64_w4": 34.69433387120565,
+            "direct_m128_w4": 35.31100104252497,
+            "tma_m16_w2": 39.76866602897644,
+            "tma_m32_w2": 39.3369992574056,
+            "tma_m128_w4": 36.877999703089394,
+            "tma_m64_w4": 36.58633430798849,
+            "direct_m16_w2": 34.55433249473572,
+            "manual": 36.69500102599462,
+            "tma_m64_w8": 36.06566786766052
+          },
+          {
+            "tma_m32_w2": 39.375332494576774,
+            "direct_m64_w4": 34.69333300987879,
+            "tma_m64_w4": 36.456999679406486,
+            "tma_m64_w8": 36.04333351055781,
+            "manual": 36.690334479014076,
+            "tma_m128_w4": 36.90666705369949,
+            "direct_m16_w2": 34.5426673690478,
+            "direct_m32_w2": 34.66266642014185,
+            "direct_m128_w4": 35.35466641187668,
+            "direct_m64_w8": 34.5426673690478,
+            "tma_m16_w2": 39.85299915075302
+          },
+          {
+            "direct_m64_w8": 34.489000837008156,
+            "direct_m64_w4": 34.70699985822042,
+            "tma_m64_w8": 36.072333653767906,
+            "tma_m16_w2": 39.76966689030329,
+            "tma_m32_w2": 39.189000924428306,
+            "manual": 36.66800012191137,
+            "direct_m128_w4": 35.37933280070623,
+            "tma_m128_w4": 36.83933367331823,
+            "tma_m64_w4": 36.577001214027405,
+            "direct_m32_w2": 34.688333670298256,
+            "direct_m16_w2": 34.55399970213572
+          },
+          {
+            "direct_m64_w4": 34.72399959961573,
+            "direct_m32_w2": 34.674666821956635,
+            "tma_m16_w2": 39.88400101661682,
+            "tma_m32_w2": 39.45466627677282,
+            "tma_m64_w4": 36.49466733137766,
+            "tma_m128_w4": 36.92466765642166,
+            "direct_m64_w8": 34.55533335606257,
+            "direct_m16_w2": 34.51099991798401,
+            "manual": 36.67700042327245,
+            "direct_m128_w4": 35.30066708723704,
+            "tma_m64_w8": 36.092000703016915
+          },
+          {
+            "direct_m128_w4": 35.23666659990946,
+            "tma_m64_w4": 36.47866596778234,
+            "manual": 36.67366753021876,
+            "direct_m32_w2": 34.662000834941864,
+            "direct_m16_w2": 34.55166767040888,
+            "tma_m16_w2": 39.8419996102651,
+            "tma_m64_w8": 36.05733315149943,
+            "tma_m128_w4": 36.87966614961624,
+            "tma_m32_w2": 39.292000234127045,
+            "direct_m64_w8": 34.55433249473572,
+            "direct_m64_w4": 34.71933305263519
+          }
+        ]
+      },
+      "tma": "tma_m64_w8",
+      "direct": "direct_m16_w2"
+    }
+  },
+  "peak_reserved": 125829120,
+  "end": "name, uuid, driver_version, memory.used [MiB], utilization.gpu [%], clocks.current.sm [MHz], power.draw [W]\nNVIDIA H100 80GB HBM3, GPU-891abe27-275f-e39b-79ec-dbc9bc3ba6b2, 580.126.20, 43183 MiB, 99 %, 1830 MHz, 314.73 W"
+}

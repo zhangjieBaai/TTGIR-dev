@@ -1,0 +1,8 @@
+Detected NVIDIA Hopper (sm90) with Triton 3.7.0. Triton 3.9.0 or newer is recommended for Hopper and Blackwell. Please consider upgrading Triton.
+checked torch.Size([4, 512, 8, 64]) {'peak': 0.0078125, 'relative_l2': 0.0002865365531761199}
+checked torch.Size([1, 1, 8, 64]) {'peak': 0.0, 'relative_l2': 0.0}
+checked torch.Size([1, 63, 8, 64]) {'peak': 0.0, 'relative_l2': 0.0}
+checked torch.Size([1, 65, 8, 64]) {'peak': 0.001953125, 'relative_l2': 4.277763582649641e-05}
+checked torch.Size([1, 128, 8, 64]) {'peak': 0.0, 'relative_l2': 0.0}
+checked torch.Size([1, 257, 8, 64]) {'peak': 0.00390625, 'relative_l2': 9.781973494682461e-05}
+timed {'parent': 23.848342080401558, 'swizzle': 29.196307190463074, 'group': 24.562393498216938, 'both': 22.85114516559829, 'tri': 22.94427309280787, 'replay': 28.933879656669422}

@@ -1,0 +1,48 @@
+{'cfg': (1, 1, 1, False, 128), 'shared': 0, 'gathers': 1, 'narrow_shared': 0}
+{'cfg': (1, 1, 3, False, 128), 'shared': 0, 'gathers': 1, 'narrow_shared': 0}
+{'cfg': (1, 2, 2, False, 128), 'shared': 0, 'gathers': 1, 'narrow_shared': 0}
+{'cfg': (1, 4, 1, False, 128), 'shared': 0, 'gathers': 1, 'narrow_shared': 0}
+{'cfg': (2, 1, 1, False, 128), 'shared': 16384, 'gathers': 1, 'narrow_shared': 2048}
+{'cfg': (2, 1, 3, False, 128), 'shared': 16384, 'gathers': 1, 'narrow_shared': 2048}
+{'cfg': (2, 2, 2, False, 128), 'shared': 16384, 'gathers': 1, 'narrow_shared': 2048}
+{'cfg': (2, 4, 1, False, 128), 'shared': 16384, 'gathers': 1, 'narrow_shared': 2048}
+{'cfg': (4, 1, 1, False, 128), 'shared': 16384, 'gathers': 1, 'narrow_shared': 4096}
+{'cfg': (4, 1, 3, False, 128), 'shared': 16384, 'gathers': 1, 'narrow_shared': 4096}
+{'cfg': (4, 2, 2, False, 128), 'shared': 16384, 'gathers': 1, 'narrow_shared': 4096}
+{'cfg': (4, 4, 1, False, 128), 'shared': 16384, 'gathers': 1, 'narrow_shared': 4096}
+{'cfg': (8, 1, 1, False, 128), 'shared': 16384, 'gathers': 1, 'narrow_shared': 8192}
+{'cfg': (8, 1, 3, False, 128), 'shared': 16384, 'gathers': 1, 'narrow_shared': 8192}
+{'cfg': (8, 2, 2, False, 128), 'shared': 16384, 'gathers': 1, 'narrow_shared': 8192}
+{'cfg': (8, 4, 1, False, 128), 'shared': 16384, 'gathers': 1, 'narrow_shared': 8192}
+{'cfg': (16, 1, 1, False, 128), 'shared': 16384, 'gathers': 1, 'narrow_shared': 8192}
+{'cfg': (16, 1, 3, False, 128), 'shared': 16384, 'gathers': 1, 'narrow_shared': 8192}
+{'cfg': (16, 2, 2, False, 128), 'shared': 16384, 'gathers': 1, 'narrow_shared': 8192}
+{'cfg': (16, 4, 1, False, 128), 'shared': 16384, 'gathers': 1, 'narrow_shared': 8192}
+{'cfg': (32, 1, 1, False, 128), 'shared': 16384, 'gathers': 1, 'narrow_shared': 8192}
+{'cfg': (32, 1, 3, False, 128), 'shared': 16384, 'gathers': 1, 'narrow_shared': 8192}
+{'cfg': (32, 2, 2, False, 128), 'shared': 16384, 'gathers': 1, 'narrow_shared': 8192}
+{'cfg': (32, 4, 1, False, 128), 'shared': 16384, 'gathers': 1, 'narrow_shared': 8192}
+{'cfg': (1, 1, 1, True, 32), 'shared': 128, 'gathers': 0}
+{'cfg': (1, 4, 1, True, 32), 'shared': 128, 'gathers': 0}
+{'cfg': (2, 1, 1, True, 32), 'shared': 2048, 'gathers': 0}
+{'cfg': (2, 4, 1, True, 32), 'shared': 2048, 'gathers': 0}
+{'cfg': (4, 1, 1, True, 32), 'shared': 512, 'gathers': 0}
+{'cfg': (4, 4, 1, True, 32), 'shared': 512, 'gathers': 0}
+{'cfg': (8, 1, 1, True, 32), 'shared': 1024, 'gathers': 0}
+{'cfg': (8, 4, 1, True, 32), 'shared': 1024, 'gathers': 0}
+{'cfg': (1, 1, 1, True, 64), 'shared': 128, 'gathers': 0}
+{'cfg': (1, 4, 1, True, 64), 'shared': 128, 'gathers': 0}
+{'cfg': (2, 1, 1, True, 64), 'shared': 2048, 'gathers': 0}
+{'cfg': (2, 4, 1, True, 64), 'shared': 2048, 'gathers': 0}
+{'cfg': (4, 1, 1, True, 64), 'shared': 4096, 'gathers': 0}
+{'cfg': (4, 4, 1, True, 64), 'shared': 4096, 'gathers': 0}
+{'cfg': (8, 1, 1, True, 64), 'shared': 2048, 'gathers': 0}
+{'cfg': (8, 4, 1, True, 64), 'shared': 2048, 'gathers': 0}
+{'cfg': (1, 1, 1, True, 128), 'shared': 0, 'gathers': 0}
+{'cfg': (1, 4, 1, True, 128), 'shared': 0, 'gathers': 0}
+{'cfg': (2, 1, 1, True, 128), 'shared': 2048, 'gathers': 0}
+{'cfg': (2, 4, 1, True, 128), 'shared': 2048, 'gathers': 0}
+{'cfg': (4, 1, 1, True, 128), 'shared': 4096, 'gathers': 0}
+{'cfg': (4, 4, 1, True, 128), 'shared': 4096, 'gathers': 0}
+{'cfg': (8, 1, 1, True, 128), 'shared': 8192, 'gathers': 0}
+{'cfg': (8, 4, 1, True, 128), 'shared': 8192, 'gathers': 0}

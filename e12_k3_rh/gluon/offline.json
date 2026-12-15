@@ -1,0 +1,20 @@
+{
+  "triton": "3.6.0",
+  "shared": 81920,
+  "counts": {
+    "ttg.memdesc_subslice": 8,
+    "ttg.local_alloc": 4,
+    "ttng.warp_group_dot": 2,
+    "tt.dot ": 4,
+    "tt.load ": 4,
+    "arith.truncf": 1
+  },
+  "ops": {
+    "LDG": 24,
+    "STG": 16,
+    "BAR": 15,
+    "LDSM": 100,
+    "HGMMA": 16,
+    "HMMA": 128
+  }
+}

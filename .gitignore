@@ -1,0 +1,9 @@
+# Python bytecode and the isolated E16 runtime
+__pycache__/
+*.pyc
+/e16_fla/.venv/
+/e16_fla/cache/
+/e16_fla/tmp/
+
+# Recreated by e16_fla/extract.py from the tracked upstream/github.tar.gz
+/e16_fla/upstream/fla-src/

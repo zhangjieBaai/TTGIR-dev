@@ -1,0 +1,37 @@
+[
+  {
+    "name": "adjacent",
+    "PTX_FMA": 0,
+    "PTX_LD": 0,
+    "SASS_FFMA": 0,
+    "SASS_LDG": 0
+  },
+  {
+    "name": "split",
+    "PTX_FMA": 8,
+    "PTX_LD": 0,
+    "SASS_FFMA": 0,
+    "SASS_LDG": 0,
+    "same_code_as_adjacent": true
+  },
+  {
+    "name": "adjacent_mem",
+    "PTX_FMA": 0,
+    "PTX_LD": 0,
+    "SASS_FFMA": 0,
+    "SASS_LDG": 0
+  },
+  {
+    "name": "split_mem",
+    "PTX_FMA": 8,
+    "PTX_LD": 1,
+    "SASS_FFMA": 0,
+    "SASS_LDG": 1,
+    "same_code_as_adjacent": false
+  },
+  {
+    "name": "scratch",
+    "bytes": 512,
+    "alignment": 128
+  }
+]
