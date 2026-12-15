@@ -1,0 +1,29 @@
+﻿编号,算子,基线来源,本仓库实验目录,上游 JIT 或 API,上游源码链接,改写,基线,形状数,几何平均加速比,单形状重复中位数,规模
+E1,残差加法 + RoPE,本仓库实验对照,H100/e1_rope/,,,拆分 cluster 同步并穿插系数读取,局部，紧邻同步对照,1,,1.067662,32768×256 直接成对计算的源码更快
+E2,四点 Hadamard,本仓库实验对照,H100/e2_scratch/,,,复用全局临时区，64 → 32 MiB,局部，双缓冲对照,1,,1.137916,65536 个程序 直接使用寄存器更快
+E3,FP16 GEMM,本仓库实验对照,H100/e3_async/,,,异步等待深度从 4 降至 0,局部，四阶段流水线,1,,0.655301,1024³ 过早等待导致减速
+E4,FP32 向量加法,本仓库实验对照,H100/e4_smem/,,,提前释放共享内存，32 → 16 KiB,局部，Gluon 回放,2,1.007656,,256 CTA / 2048 CTA
+E5,异步拷贝向量加法,本仓库实验对照,H100/e5_token/,,,声明连续性 contiguity=4,局部，Gluon 回放,2,1.087822,,1024×512 / 16384×512
+E6,MoE 组内排名,本仓库实验对照,H100/e6_rank/,,,TTGIR 中插入 NVVM warp 投票,局部，逐对比较源码,1,,2.816305,65536×32 改写仅适用于逐对比较版本
+E6,MoE 组内排名,本仓库实验对照,H100/e6_rank/,,,TTGIR 中插入 NVVM warp 投票,跨实现，最优位掩码源码,1,,0.839796,65536×32 改写仅适用于逐对比较版本
+E7,FP16 GEMM,本仓库实验对照,H100/e7_gemm/,,,按 MMA 布局直接写回 FP32,同源，最优源码,4,0.896706,,1024x1024x32 / 1024x1024x128 / 2048x2048x32 / 2048x2048x64
+E7,FP16 GEMM,本仓库实验对照,H100/e7_gemm/,,,按 MMA 布局直接写回 FP32,同配置回溯,1,,1.01549,1024x1024x64 M×N×K，收益依赖形状
+E8,TMA 双视图相加,本仓库实验对照,H100/e8_tma/,,,合并动态描述符与等待,局部，双描述符回放,2,1.228584,,8192×64 / 262144×64
+E9,SwiGLU + 转置,本仓库实验对照,H100/e9_overlap/,,,重排寄存器消除共享内存交换,局部，同配置回放,1,,1.062828,1024² 最优源码的参数不同
+E9,SwiGLU + 转置,本仓库实验对照,H100/e9_overlap/,,,重排寄存器消除共享内存交换,跨实现，调优源码,1,,0.880902,1024² 最优源码的参数不同
+E10,双投影逐元素乘积,本仓库实验对照,H100/e10_group/,,,合并 WGMMA 提交和等待,同配置，最优源码,1,,1.009468,2048²，K=32 只合并等待即可得到相同机器指令
+E11,Retrieval Count,本仓库实验对照,H100/e11_retrieval/,,,缓存首遍点积分数，第二遍直接计数,同源，双遍扫描,1,,1.575461,128×65536×16 CUDA Graph，增加 32 MiB 全局临时区，允许显式工作区时源码也可缓存
+E11,Retrieval Count,本仓库实验对照,H100/e11_retrieval/,,,缓存首遍点积分数，第二遍直接计数,同源，双遍扫描,1,,1.47605,128×65536×16 非 Graph，含分配器请求
+E12,K3 STATE + dW + RH,triton_version@849f3516 的 K3 子图，本仓库移植到 H100,H100/e12_k3_rh/,,,共享内存子视图复用 H 和 dH,同源，44 组源码选优,1,,1.103747,1536 块 H100 移植子图，Gluon 也能表达
+E12,K3 STATE + dW + RH,triton_version@849f3516 的 K3 子图，本仓库移植到 H100,H100/e12_k3_rh/,,,子视图复用、异步搬运、一次等待,同源，44 组源码选优,1,,1.219788,1536 块 H100 移植子图，Gluon 也能表达
+E12,K3 STATE + dW + RH,triton_version@849f3516 的 K3 子图，本仓库移植到 H100,H100/e12_k3_rh/,,,子视图复用、异步搬运、分段等待,同源，44 组源码选优,1,,1.222756,1536 块 H100 移植子图，Gluon 也能表达
+E13,K3 TZA → DAK,triton_version@849f3516 的 K3 子图，本仓库移植到 H100,H100/e13_k3_tza/,,,消除 BF16 中间结果全局往返,同源，工作区版,1,,1.494209,1024 块 独立调优的直融源码约 12.10 μs，略快于改写
+E14,K3 RH Suffix,triton_version@849f3516 的 K3 子图，本仓库移植到 H100,H100/e14_k3_suffix/,,,将 4096 元素整块加载和 gather 折叠为 128 个对角元素读取,同源，整块读取版,1,,1.102527,512 个槽位 独立调优的直接索引源码更快
+E15,K3 直融 TZA → DAK,triton_version@849f3516 的 K3 子图，本仓库移植到 H100,H100/e15_k3_chain/,,,第二次矩阵乘法转置，左操作数改用寄存器,同源，直融源码选优,1,,0.926139,1024 块 共享负载不同，两轮应各自比较
+E15,K3 直融 TZA → DAK,triton_version@849f3516 的 K3 子图，本仓库移植到 H100,H100/e15_k3_chain/,,,第二次矩阵乘法转置，左操作数使用共享内存,同源，直融源码选优,1,,0.998433,1024 块 共享负载不同，两轮应各自比较
+E16,FLA KDA H/O 融合内核,fla-org/flash-linear-attention@dba85e970e6cc7da117a3375f0b029f481754531,H100/e16_fla/,chunk_kda_fwd_kernel_h_o,https://github.com/fla-org/flash-linear-attention/blob/dba85e970e6cc7da117a3375f0b029f481754531/fla/ops/kda/chunk_fwd_h.py#L53,在 MMA 操作数布局做三角掩码，合并异步提交,同源，公开 FLA Triton,2,1.10621,,4x512x8x64x128 / 4x512x8x128x128
+E16,FLA KDA H/O 融合内核,fla-org/flash-linear-attention@dba85e970e6cc7da117a3375f0b029f481754531,H100/e16_fla/,chunk_kda_fwd_kernel_h_o,https://github.com/fla-org/flash-linear-attention/blob/dba85e970e6cc7da117a3375f0b029f481754531/fla/ops/kda/chunk_fwd_h.py#L53,共享布局调整并在 MMA 操作数布局做三角掩码,同源，公开 FLA Triton,2,1.095617,,4x512x8x64x128 / 4x512x8x128x128
+E16,FLA KDA H/O 融合内核,fla-org/flash-linear-attention@dba85e970e6cc7da117a3375f0b029f481754531,H100/e16_fla/,chunk_kda_fwd_kernel_h_o,https://github.com/fla-org/flash-linear-attention/blob/dba85e970e6cc7da117a3375f0b029f481754531/fla/ops/kda/chunk_fwd_h.py#L53,仅合并异步拷贝提交,同源，公开 FLA Triton,2,1.003702,,4x512x8x64x128 / 4x512x8x128x128
+E16,FLA KDA H/O 融合内核,fla-org/flash-linear-attention@dba85e970e6cc7da117a3375f0b029f481754531,H100/e16_fla/,chunk_kda_fwd_kernel_h_o,https://github.com/fla-org/flash-linear-attention/blob/dba85e970e6cc7da117a3375f0b029f481754531/fla/ops/kda/chunk_fwd_h.py#L53,仅改变 Aqk 共享内存布局,同源，公开 FLA Triton,2,0.997373,,4x512x8x64x128 / 4x512x8x128x128
+E16,FLA KDA 完整前向,fla-org/flash-linear-attention@dba85e970e6cc7da117a3375f0b029f481754531,H100/e16_fla/,chunk_kda,https://github.com/fla-org/flash-linear-attention/blob/dba85e970e6cc7da117a3375f0b029f481754531/fla/ops/kda/chunk.py#L218,在 MMA 操作数布局做三角掩码，合并异步提交,同源，公开 FLA Triton,2,1.021135,,4x512x8x64x128 / 4x512x8x128x128
+E16,FLA KDA 完整前向,fla-org/flash-linear-attention@dba85e970e6cc7da117a3375f0b029f481754531,H100/e16_fla/,chunk_kda,https://github.com/fla-org/flash-linear-attention/blob/dba85e970e6cc7da117a3375f0b029f481754531/fla/ops/kda/chunk.py#L218,共享布局调整并在 MMA 操作数布局做三角掩码,同源，公开 FLA Triton,2,1.02015,,4x512x8x64x128 / 4x512x8x128x128

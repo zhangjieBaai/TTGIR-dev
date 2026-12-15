@@ -1,0 +1,11 @@
+{
+  "passing": ["run", "look8"],
+  "rms": ["control", "combo"],
+  "delta": ["control", "combo"],
+  "scan": ["control", "fixed_group"],
+  "bmm": ["drain", "combined"],
+  "wy": ["run", "ordered"],
+  "qk": ["run", "early"],
+  "state": ["drain", "combined"],
+  "merge": ["run", "fixed"]
+}

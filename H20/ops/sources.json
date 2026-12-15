@@ -1,0 +1,338 @@
+{
+  "ln": {
+    "repo": "triton-lang/triton",
+    "commit": "c5af85793579a8e26e9224dc9182f56fa309a7ba",
+    "file": "python/tutorials/05-layer-norm.py",
+    "kernel": "_layer_norm_fwd_fused",
+    "source": "https://github.com/triton-lang/triton/blob/c5af85793579a8e26e9224dc9182f56fa309a7ba/python/tutorials/05-layer-norm.py#L49",
+    "source_sha256": "241f9f74e2f18567b26f3b4cf9b9873ae859150ccd10976d65d38fe24896d1d2",
+    "jit_sha256": "0e9802eb7d74999fb2da70fddf9ca86bea954da5bdbd1b699a58edd686d9166c",
+    "configs": []
+  },
+  "ln1": {
+    "repo": "Dao-AILab/flash-attention",
+    "commit": "0ec99dcc0c12e4f3124f9d7d19931b55a5c8f2b0",
+    "file": "flash_attn/ops/triton/layer_norm.py",
+    "kernel": "_layer_norm_fwd_1pass_kernel",
+    "source": "https://github.com/Dao-AILab/flash-attention/blob/0ec99dcc0c12e4f3124f9d7d19931b55a5c8f2b0/flash_attn/ops/triton/layer_norm.py#L174",
+    "source_sha256": "53e13d970888ee0354afe44933eeb07e4687ad594a691187fdafb18c891ec8ba",
+    "jit_sha256": "ff3a332b1639a09ccaf47ae178c6aa66b72c099590d3567a62039a7d69350625",
+    "configs": []
+  },
+  "qk": {
+    "repo": "sgl-project/sglang",
+    "commit": "d9f0c00121c05a8c5cf04fa354e5ab0fc02db6a9",
+    "file": "python/sglang/kernels/ops/attention/fused_qk_rmsnorm_rope_gate.py",
+    "kernel": "_fused_qk_rmsnorm_rope_gate_kernel",
+    "source": "https://github.com/sgl-project/sglang/blob/d9f0c00121c05a8c5cf04fa354e5ab0fc02db6a9/python/sglang/kernels/ops/attention/fused_qk_rmsnorm_rope_gate.py#L21",
+    "source_sha256": "db792955f2daca0d421735c2783892d31875dd2e041ec9301d2c047120598ca5",
+    "jit_sha256": "6dbf8d2c1f465fd28284418a56f5fced34c45e081584e29cbe7c579f03fabee4",
+    "configs": []
+  },
+  "merge": {
+    "repo": "sgl-project/sglang",
+    "commit": "d9f0c00121c05a8c5cf04fa354e5ab0fc02db6a9",
+    "file": "python/sglang/kernels/ops/attention/decode_attention.py",
+    "kernel": "_fwd_kernel_stage2",
+    "source": "https://github.com/sgl-project/sglang/blob/d9f0c00121c05a8c5cf04fa354e5ab0fc02db6a9/python/sglang/kernels/ops/attention/decode_attention.py#L1037",
+    "source_sha256": "31726a138870f0f6637288e2644544d40f5fd990918c39dd9171cd191ffb5169",
+    "jit_sha256": "929b4226a48d63261167ff87e1678955dc701de22d4e42bfc2befbbe097fc361",
+    "configs": []
+  },
+  "bmm": {
+    "repo": "sgl-project/sglang",
+    "commit": "d9f0c00121c05a8c5cf04fa354e5ab0fc02db6a9",
+    "file": "python/sglang/kernels/ops/mamba/triton_ops/ssd_bmm.py",
+    "kernel": "_bmm_chunk_fwd_kernel",
+    "source": "https://github.com/sgl-project/sglang/blob/d9f0c00121c05a8c5cf04fa354e5ab0fc02db6a9/python/sglang/kernels/ops/mamba/triton_ops/ssd_bmm.py#L81",
+    "source_sha256": "d783cc774d999654c1285c8b8979a98b93f7f9e0e0717d2f773c51136e636c6d",
+    "jit_sha256": "18d62c84d9153ba9b769f14bc369333100478329b23965dcab802eae304bd0b6",
+    "configs": [
+      [
+        128,
+        256,
+        64,
+        8,
+        3
+      ],
+      [
+        64,
+        256,
+        32,
+        4,
+        4
+      ],
+      [
+        128,
+        128,
+        32,
+        4,
+        4
+      ],
+      [
+        128,
+        64,
+        32,
+        4,
+        4
+      ],
+      [
+        64,
+        128,
+        32,
+        4,
+        4
+      ],
+      [
+        128,
+        32,
+        32,
+        4,
+        4
+      ],
+      [
+        64,
+        32,
+        32,
+        2,
+        5
+      ],
+      [
+        32,
+        64,
+        32,
+        2,
+        5
+      ],
+      [
+        64,
+        64,
+        32,
+        2,
+        4
+      ]
+    ]
+  },
+  "passing": {
+    "repo": "sgl-project/sglang",
+    "commit": "d9f0c00121c05a8c5cf04fa354e5ab0fc02db6a9",
+    "file": "python/sglang/kernels/ops/mamba/triton_ops/ssd_state_passing.py",
+    "kernel": "_state_passing_fwd_kernel",
+    "source": "https://github.com/sgl-project/sglang/blob/d9f0c00121c05a8c5cf04fa354e5ab0fc02db6a9/python/sglang/kernels/ops/mamba/triton_ops/ssd_state_passing.py#L34",
+    "source_sha256": "e5c5ea8e7f8b41176f2d0ab3defcd56d3dbc4d2b2d0fa45adf4aa4b1650eee39",
+    "jit_sha256": "7789ae53f65dffe8df5ce649c0cdb8374d9915ea6d623a229b2ffad6c1e5dced",
+    "configs": []
+  },
+  "wy": {
+    "repo": "fla-org/flash-linear-attention",
+    "commit": "dba85e970e6cc7da117a3375f0b029f481754531",
+    "file": "fla/ops/kda/chunk_fwd_wy.py",
+    "kernel": "chunk_kda_fwd_kernel_wy",
+    "source": "https://github.com/fla-org/flash-linear-attention/blob/dba85e970e6cc7da117a3375f0b029f481754531/fla/ops/kda/chunk_fwd_wy.py#L60",
+    "source_sha256": "ebce735fdf498bd594dead25d6bdc30507750cf1f3d473889bd2e2c41d5b1dd5",
+    "jit_sha256": "0e00357af704559121fa836347907d56a4a031912b7b41e04a3614a7cc1db61f",
+    "configs": []
+  },
+  "delta": {
+    "repo": "fla-org/flash-linear-attention",
+    "commit": "dba85e970e6cc7da117a3375f0b029f481754531",
+    "file": "fla/ops/common/chunk_delta_h.py",
+    "kernel": "chunk_gated_delta_rule_fwd_kernel_h_blockdim64",
+    "source": "https://github.com/fla-org/flash-linear-attention/blob/dba85e970e6cc7da117a3375f0b029f481754531/fla/ops/common/chunk_delta_h.py#L64",
+    "source_sha256": "a2fc1c557d26705e886a61b1fe23f83671d638256c23cd4f594bb2ec5ffe79a8",
+    "jit_sha256": "77b5fde503ffe1d97b73e9eeea946f0a59797d1a9218f5f5df79d227a7c74555",
+    "configs": []
+  },
+  "state": {
+    "repo": "state-spaces/mamba",
+    "commit": "e9594ce1c732d97440f0332fdc43170a2294dbfa",
+    "file": "mamba_ssm/ops/triton/ssd_chunk_state.py",
+    "kernel": "_chunk_state_fwd_kernel",
+    "source": "https://github.com/state-spaces/mamba/blob/e9594ce1c732d97440f0332fdc43170a2294dbfa/mamba_ssm/ops/triton/ssd_chunk_state.py#L192",
+    "source_sha256": "6d82771b2f62a7bf84c381c8ef8e4b579a95e0352021d117507a1072e4d71dcd",
+    "jit_sha256": "1186de51e367758b2c2cb3651e47c4a1ee6d1ed0be3cab15c6b6e260bad9a3f3",
+    "configs": [
+      [
+        128,
+        256,
+        64,
+        8,
+        3
+      ],
+      [
+        64,
+        256,
+        32,
+        4,
+        4
+      ],
+      [
+        128,
+        128,
+        32,
+        4,
+        4
+      ],
+      [
+        128,
+        64,
+        32,
+        4,
+        4
+      ],
+      [
+        64,
+        128,
+        32,
+        4,
+        4
+      ],
+      [
+        128,
+        32,
+        32,
+        4,
+        4
+      ],
+      [
+        64,
+        32,
+        32,
+        2,
+        5
+      ],
+      [
+        32,
+        64,
+        32,
+        2,
+        5
+      ],
+      [
+        64,
+        64,
+        32,
+        2,
+        4
+      ]
+    ]
+  },
+  "scan": {
+    "repo": "state-spaces/mamba",
+    "commit": "e9594ce1c732d97440f0332fdc43170a2294dbfa",
+    "file": "mamba_ssm/ops/triton/ssd_chunk_scan.py",
+    "kernel": "_chunk_scan_fwd_kernel",
+    "source": "https://github.com/state-spaces/mamba/blob/e9594ce1c732d97440f0332fdc43170a2294dbfa/mamba_ssm/ops/triton/ssd_chunk_scan.py#L49",
+    "source_sha256": "055b5ce4cb0f30c84c3e031d775f218227fa0b793359254a2465777097b224f9",
+    "jit_sha256": "dc0df31b502d003d1dcbc7042532a5142a59ab2fb9ccd0943537511f824d4576",
+    "configs": [
+      [
+        128,
+        256,
+        64,
+        8,
+        3
+      ],
+      [
+        64,
+        256,
+        32,
+        4,
+        4
+      ],
+      [
+        128,
+        128,
+        32,
+        4,
+        4
+      ],
+      [
+        128,
+        64,
+        32,
+        4,
+        4
+      ],
+      [
+        64,
+        128,
+        32,
+        4,
+        4
+      ],
+      [
+        128,
+        64,
+        64,
+        4,
+        4
+      ],
+      [
+        64,
+        128,
+        64,
+        4,
+        4
+      ],
+      [
+        128,
+        32,
+        32,
+        4,
+        4
+      ],
+      [
+        64,
+        32,
+        32,
+        2,
+        5
+      ],
+      [
+        32,
+        64,
+        32,
+        2,
+        5
+      ],
+      [
+        64,
+        64,
+        32,
+        2,
+        4
+      ]
+    ]
+  },
+  "rope": {
+    "repo": "Dao-AILab/flash-attention",
+    "commit": "0ec99dcc0c12e4f3124f9d7d19931b55a5c8f2b0",
+    "file": "flash_attn/ops/triton/rotary.py",
+    "kernel": "rotary_kernel",
+    "source": "https://github.com/Dao-AILab/flash-attention/blob/0ec99dcc0c12e4f3124f9d7d19931b55a5c8f2b0/flash_attn/ops/triton/rotary.py#L13",
+    "source_sha256": "d2037e623854c702fb075784fe4292d4a89d6b9ac1ae33cab3d6788f8f94f240",
+    "jit_sha256": "4a8baf66b900cfed63a8e038cd1543b08a6f0c415d330c0344a62f13bc1a7444",
+    "configs": []
+  },
+  "rms": {
+    "repo": "linkedin/Liger-Kernel",
+    "commit": "48edc7003b9abffa75bae2fd1e595ac16971d1f0",
+    "file": "src/liger_kernel/ops/rms_norm.py",
+    "kernel": "_rms_norm_forward_kernel",
+    "source": "https://github.com/linkedin/Liger-Kernel/blob/48edc7003b9abffa75bae2fd1e595ac16971d1f0/src/liger_kernel/ops/rms_norm.py#L68",
+    "source_sha256": "a6ec6b0475dfbd60a2b68b9997ca72a09d27ce3e57ba0f22bc3d4ce5cb2f2112",
+    "jit_sha256": "bd962b1476b8e2a4dcdad8e158944b8e51e6e67c32439874e27c0d7e42366d22",
+    "configs": []
+  },
+  "swiglu": {
+    "repo": "linkedin/Liger-Kernel",
+    "commit": "48edc7003b9abffa75bae2fd1e595ac16971d1f0",
+    "file": "src/liger_kernel/ops/swiglu.py",
+    "kernel": "_swiglu_forward_kernel",
+    "source": "https://github.com/linkedin/Liger-Kernel/blob/48edc7003b9abffa75bae2fd1e595ac16971d1f0/src/liger_kernel/ops/swiglu.py#L58",
+    "source_sha256": "7397029e8fefac0de42e5eeafcbbac147644a91c357bd30b9ba019fa5df3ce0a",
+    "jit_sha256": "32c486ad8fe6a89de54598e0c756ee86f4ee34ad806365e44cafabf7938a3bc9",
+    "configs": []
+  }
+}

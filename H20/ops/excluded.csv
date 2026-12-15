@@ -1,0 +1,42 @@
+op,shape,stage,candidate,error
+delta,1x1024x8x256x128,tune,16_4_4,shared 279308
+delta,1x1024x8x256x128,tune,16_8_4,shared 279308
+delta,1x1024x8x256x128,tune,32_4_4,shared 295692
+delta,1x1024x8x256x128,tune,32_8_4,shared 295692
+delta,1x1024x8x256x128,tune,64_2_4,shared 256780
+delta,1x1024x8x256x128,tune,64_4_3,shared 254472
+delta,1x1024x8x256x128,tune,64_4_4,shared 328460
+delta,1x1024x8x256x128,tune,64_8_3,shared 254472
+delta,1x1024x8x256x128,tune,64_8_4,shared 328460
+scan,1x2048x32x4x64x64x128,tune,128_256_64_8_3,AssertionError: nonfinite
+scan,1x2048x32x4x64x64x128,tune,64_256_32_4_4,AssertionError: nonfinite
+scan,1x2048x32x4x64x64x128,tune,128_128_32_4_4,AssertionError: nonfinite
+scan,1x2048x32x4x64x64x128,tune,128_64_32_4_4,AssertionError: nonfinite
+scan,1x2048x32x4x64x64x128,tune,64_128_32_4_4,AssertionError: nonfinite
+scan,1x2048x32x4x64x64x128,tune,128_64_64_4_4,AssertionError: 0.0285797119140625
+scan,1x2048x32x4x64x64x128,tune,128_32_32_4_4,relative L2 [0.04402796924114227]
+scan,2x4096x32x4x64x128x256,tune,128_256_64_8_3,shared 246784
+scan,2x4096x32x4x64x128x256,tune,64_256_32_4_4,AssertionError: nonfinite
+scan,2x4096x32x4x64x128x256,tune,128_128_32_4_4,AssertionError: nonfinite
+scan,2x4096x32x4x64x128x256,tune,128_64_32_4_4,AssertionError: nonfinite
+scan,2x4096x32x4x64x128x256,tune,64_128_32_4_4,AssertionError: nonfinite
+scan,2x4096x32x4x64x128x256,tune,128_64_64_4_4,AssertionError: 0.03173828125
+scan,2x4096x32x4x64x128x256,tune,64_128_64_4_4,relative L2 [0.7955877184867859]
+scan,4x2048x64x8x64x128x128,tune,128_256_64_8_3,shared 246784
+scan,4x2048x64x8x64x128x128,tune,64_256_32_4_4,AssertionError: nonfinite
+scan,4x2048x64x8x64x128x128,tune,128_128_32_4_4,AssertionError: nonfinite
+scan,4x2048x64x8x64x128x128,tune,128_64_32_4_4,AssertionError: nonfinite
+scan,4x2048x64x8x64x128x128,tune,64_128_32_4_4,AssertionError: nonfinite
+scan,4x2048x64x8x64x128x128,tune,128_64_64_4_4,AssertionError: 0.03759765625
+scan,4x2048x64x8x64x128x128,tune,64_128_64_4_4,relative L2 [0.381135493516922]
+scan,1x8192x16x2x128x128x256,tune,128_256_64_8_3,shared 246784
+scan,1x8192x16x2x128x128x256,tune,64_256_32_4_4,AssertionError: nonfinite
+scan,1x8192x16x2x128x128x256,tune,128_128_32_4_4,AssertionError: nonfinite
+scan,1x8192x16x2x128x128x256,tune,128_64_32_4_4,AssertionError: nonfinite
+scan,1x8192x16x2x128x128x256,tune,64_128_32_4_4,AssertionError: nonfinite
+scan,1x8192x16x2x128x128x256,tune,128_64_64_4_4,AssertionError: 0.029052734375
+scan,1x8192x16x2x128x128x256,tune,64_128_64_4_4,AssertionError: nonfinite
+scan,2x3072x32x8x64x64x64,tune,64_256_32_4_4,AssertionError: nonfinite
+scan,2x3072x32x8x64x64x64,tune,128_128_32_4_4,AssertionError: nonfinite
+scan,2x3072x32x8x64x64x64,tune,128_64_32_4_4,AssertionError: nonfinite
+scan,2x3072x32x8x64x64x64,tune,64_128_32_4_4,AssertionError: nonfinite

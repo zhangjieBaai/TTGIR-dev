@@ -1,0 +1,52 @@
+--- parent.ttgir
++++ selected.ttgir
+@@ -15,16 +15,19 @@
+ #loc64 = loc(callsite(#loc1 at #loc55))
+ module attributes {"ttg.num-ctas" = 1 : i32, "ttg.num-warps" = 4 : i32, ttg.target = "cuda:90", "ttg.threads-per-warp" = 32 : i32} {
+   tt.func public @_rms_norm_forward_kernel(%Y_ptr: !tt.ptr<bf16> {tt.divisibility = 16 : i32} loc("Y_ptr"(#loc)), %Y_row_stride: i32 {tt.divisibility = 16 : i32} loc("Y_row_stride"(#loc)), %X_ptr: !tt.ptr<bf16> {tt.divisibility = 16 : i32} loc("X_ptr"(#loc)), %X_row_stride: i32 {tt.divisibility = 16 : i32} loc("X_row_stride"(#loc)), %W_ptr: !tt.ptr<bf16> {tt.divisibility = 16 : i32} loc("W_ptr"(#loc)), %RSTD_ptr: !tt.ptr<f32> {tt.divisibility = 16 : i32} loc("RSTD_ptr"(#loc)), %n_cols: i32 {tt.divisibility = 16 : i32} loc("n_cols"(#loc)), %eps: f32 loc("eps"(#loc)), %offset: f32 loc("offset"(#loc))) attributes {noinline = false} {
++    %spec_Y_row_stride = arith.constant 4096 : i32
++    %spec_X_row_stride = arith.constant 4096 : i32
++    %spec_n_cols = arith.constant 4096 : i32
+     %cst = arith.constant dense<0.000000e+00> : tensor<4096xbf16, #blocked> loc(#loc1)
+     %row_idx = tt.get_program_id x : i32 loc(#loc40)
+     %row_idx_0 = arith.extsi %row_idx : i32 to i64 loc(#loc41)
+     %col_offsets = tt.make_range {end = 4096 : i32, start = 0 : i32} : tensor<4096xi32, #blocked> loc(#loc42)
+-    %mask = tt.splat %n_cols : i32 -> tensor<4096xi32, #blocked> loc(#loc43)
++    %mask = tt.splat %spec_n_cols : i32 -> tensor<4096xi32, #blocked> loc(#loc43)
+     %mask_1 = arith.cmpi slt, %col_offsets, %mask : tensor<4096xi32, #blocked> loc(#loc43)
+-    %y_base = arith.extsi %Y_row_stride : i32 to i64 loc(#loc44)
++    %y_base = arith.extsi %spec_Y_row_stride : i32 to i64 loc(#loc44)
+     %y_base_2 = arith.muli %row_idx_0, %y_base : i64 loc(#loc44)
+     %y_base_3 = tt.addptr %Y_ptr, %y_base_2 : !tt.ptr<bf16>, i64 loc(#loc45)
+-    %x_base = arith.extsi %X_row_stride : i32 to i64 loc(#loc46)
++    %x_base = arith.extsi %spec_X_row_stride : i32 to i64 loc(#loc46)
+     %x_base_4 = arith.muli %row_idx_0, %x_base : i64 loc(#loc46)
+     %x_base_5 = tt.addptr %X_ptr, %x_base_4 : !tt.ptr<bf16>, i64 loc(#loc47)
+     %rstd_base = tt.addptr %RSTD_ptr, %row_idx_0 : !tt.ptr<f32>, i64 loc(#loc48)
+@@ -41,7 +44,7 @@
+       %mean_square_24 = arith.addf %mean_square_22, %mean_square_23 : f32 loc(#loc65)
+       tt.reduce.return %mean_square_24 : f32 loc(#loc63)
+     }) : (tensor<4096xf32, #blocked>) -> f32 loc(#loc63)
+-    %mean_square_12 = arith.sitofp %n_cols : i32 to f32 loc(#loc56)
++    %mean_square_12 = arith.sitofp %spec_n_cols : i32 to f32 loc(#loc56)
+     %mean_square_13 = arith.divf %mean_square_11, %mean_square_12 : f32 loc(#loc56)
+     %rstd = arith.addf %mean_square_13, %eps : f32 loc(#loc57)
+     %rstd_14 = math.rsqrt %rstd : f32 loc(#loc58)
+@@ -49,14 +52,11 @@
+     %X_row_15 = tt.splat %rstd_14 : f32 -> tensor<4096xf32, #blocked> loc(#loc59)
+     %X_row_16 = arith.mulf %X_row_10, %X_row_15 : tensor<4096xf32, #blocked> loc(#loc59)
+     %X_row_17 = arith.truncf %X_row_16 : tensor<4096xf32, #blocked> to tensor<4096xbf16, #blocked> loc(#loc60)
+-    %Y_row = arith.extf %W_row_9 : tensor<4096xbf16, #blocked> to tensor<4096xf32, #blocked> loc(#loc61)
+-    %Y_row_18 = tt.splat %offset : f32 -> tensor<4096xf32, #blocked> loc(#loc61)
+-    %Y_row_19 = arith.addf %Y_row_18, %Y_row : tensor<4096xf32, #blocked> loc(#loc61)
+-    %Y_row_20 = arith.extf %X_row_17 : tensor<4096xbf16, #blocked> to tensor<4096xf32, #blocked> loc(#loc62)
+-    %Y_row_21 = arith.mulf %Y_row_20, %Y_row_19 : tensor<4096xf32, #blocked> loc(#loc62)
+     %0 = tt.splat %y_base_3 : !tt.ptr<bf16> -> tensor<4096x!tt.ptr<bf16>, #blocked> loc(#loc28)
+     %1 = tt.addptr %0, %col_offsets : tensor<4096x!tt.ptr<bf16>, #blocked>, tensor<4096xi32, #blocked> loc(#loc28)
+-    %2 = arith.truncf %Y_row_21 : tensor<4096xf32, #blocked> to tensor<4096xbf16, #blocked> loc(#loc29)
++    %zero_w = arith.constant dense<0.000000e+00> : tensor<4096xbf16, #blocked>
++    %positive_w = arith.addf %zero_w, %W_row_9 : tensor<4096xbf16, #blocked>
++    %2 = arith.mulf %X_row_17, %positive_w : tensor<4096xbf16, #blocked>
+     tt.store %1, %2, %mask_1 : tensor<4096x!tt.ptr<bf16>, #blocked> loc(#loc29)
+     tt.return loc(#loc30)
+   } loc(#loc)

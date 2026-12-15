@@ -1,6 +1,6 @@
 # 公开 Triton 算子基线候选
 
-以下候选来自 6 个开源项目。每个入口已在固定提交的 Python 源文件中检查函数名和 `@triton.jit` 装饰器。源码链接指向定义行。[CSV](baselines.csv) 包含完整提交、源文件 SHA-256 和可用的输入参考。排序按本项目的实验优先级。尚未编译或在本机计时。
+以下候选来自 7 个开源项目。每个入口已在固定提交的 Python 源文件中检查函数名和 `@triton.jit` 装饰器。源码链接指向定义行。[CSV](baselines.csv) 包含完整提交、源文件 SHA-256 和可用的输入参考。排序按本项目的实验优先级。H20 上已测试的内核和配置见[实验记录](../H20/ops/README.md)和[源码选型](../H20/ops/selection.csv)。
 
 ## 如何选取首轮输入
 
@@ -51,3 +51,12 @@
 | SwiGLU | [linkedin/Liger-Kernel · `_swiglu_forward_kernel`](https://github.com/linkedin/Liger-Kernel/blob/48edc7003b9abffa75bae2fd1e595ac16971d1f0/src/liger_kernel/ops/swiglu.py#L58) | 内存带宽和向量化写回 | [TritonBench 同类输入参考](https://github.com/meta-pytorch/tritonbench/blob/8ecb9aaa4c5c2cfd96d44a865377b52acac9969a/tritonbench/operators/swiglu/operator.py) |
 | RoPE | [Dao-AILab/flash-attention · `rotary_kernel`](https://github.com/Dao-AILab/flash-attention/blob/0ec99dcc0c12e4f3124f9d7d19931b55a5c8f2b0/flash_attn/ops/triton/rotary.py#L13) | 旋转配对和加载布局，固定 interleaved 选项 | [TritonBench 同类输入参考](https://github.com/meta-pytorch/tritonbench/blob/8ecb9aaa4c5c2cfd96d44a865377b52acac9969a/tritonbench/operators/rope/operator.py) |
 | RoPE (Liger) | [linkedin/Liger-Kernel · `_triton_rope`](https://github.com/linkedin/Liger-Kernel/blob/48edc7003b9abffa75bae2fd1e595ac16971d1f0/src/liger_kernel/ops/rope.py#L7) | Q 和 K 的访问布局，固定相同旋转定义 | [TritonBench 同类输入参考](https://github.com/meta-pytorch/tritonbench/blob/8ecb9aaa4c5c2cfd96d44a865377b52acac9969a/tritonbench/operators/rope/operator.py) |
+
+## SGLang 补充候选
+
+| 算子 | 固定版本入口 | 研究方向 |
+|---|---|---|
+| QK RMSNorm + RoPE + Gate | [`_fused_qk_rmsnorm_rope_gate_kernel`](https://github.com/sgl-project/sglang/blob/d9f0c00121c05a8c5cf04fa354e5ab0fc02db6a9/python/sglang/kernels/ops/attention/fused_qk_rmsnorm_rope_gate.py#L21) | 位置缓存预取和 program ID 重排 |
+| Decode attention merge | [`_fwd_kernel_stage2`](https://github.com/sgl-project/sglang/blob/d9f0c00121c05a8c5cf04fa354e5ab0fc02db6a9/python/sglang/kernels/ops/attention/decode_attention.py#L1037) | 分片合并与跨轮预取 |
+| SSD chunk BMM | [`_bmm_chunk_fwd_kernel`](https://github.com/sgl-project/sglang/blob/d9f0c00121c05a8c5cf04fa354e5ab0fc02db6a9/python/sglang/kernels/ops/mamba/triton_ops/ssd_bmm.py#L81) | 流水线和小 K 特化 |
+| SSD state passing | [`_state_passing_fwd_kernel`](https://github.com/sgl-project/sglang/blob/d9f0c00121c05a8c5cf04fa354e5ab0fc02db6a9/python/sglang/kernels/ops/mamba/triton_ops/ssd_state_passing.py#L34) | 跨块递推与循环展开 |

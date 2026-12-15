@@ -1,0 +1,68 @@
+{
+  "1x2048x32x4x64x64x128": {
+    "phase": "screen",
+    "variant": "old",
+    "old": "2ff3850fdd5d6985ed43f5796b649006ffa992288b7edefbffd6ec1bc2fe28a0",
+    "selected": "2ff3850fdd5d6985ed43f5796b649006ffa992288b7edefbffd6ec1bc2fe28a0"
+  },
+  "2x4096x32x4x64x128x256": {
+    "phase": "shift",
+    "variant": "after_load",
+    "old": "26b2058a7b8a7de7f8762f79cd87e299adab0c1d67e442a62eec1dc030343890",
+    "selected": "4367c80607354379b5ba292a3118986e64d723cca055cd25df6237e485066dc6"
+  },
+  "4x2048x64x8x64x128x128": {
+    "phase": "screen",
+    "variant": "old",
+    "old": "cb9a01dd895b519bbbb30cb7e5f59f3862a9927a06a226207aedb22b2b043457",
+    "selected": "cb9a01dd895b519bbbb30cb7e5f59f3862a9927a06a226207aedb22b2b043457"
+  },
+  "1x8192x16x2x128x128x256": {
+    "phase": "shift",
+    "variant": "before_fence",
+    "old": "379f8d4d857988bd58bd2d67ef14866209fa69129b99b5e69486d2aa5c0c397a",
+    "selected": "af38af302135002dafe320a99c8aaa4abc0a705318835329191433ca9bbe8b25"
+  },
+  "2x3072x32x8x64x64x64": {
+    "phase": "order",
+    "variant": "heads3",
+    "old": "a80151b772d5b2aaea449e2b9897170fac89ba8261f85bd773cd60e78a817800",
+    "selected": "507516d0785ecff326266d32b292361e5b9495666282a5bd52bf52986468fd6b"
+  },
+  "2x3072x32x4x64x128x96": {
+    "phase": "order",
+    "variant": "heads3",
+    "old": "c36fecff65ca12751989b5f604c6cf08728f4e979d510f8cf08988b787f7f704",
+    "selected": "ecaaa8dd781bec26ed59e28b063c100d036beeada9c7c52c624453b4e184b8c8"
+  },
+  "1x5120x32x4x64x128x160": {
+    "phase": "screen",
+    "variant": "old",
+    "old": "3a76a309b9ea215646f1eefbcc31ae5eb1df5f288cb96887e5ad5df5438153ce",
+    "selected": "3a76a309b9ea215646f1eefbcc31ae5eb1df5f288cb96887e5ad5df5438153ce"
+  },
+  "2x3584x16x2x64x64x112": {
+    "phase": "screen",
+    "variant": "pair",
+    "old": "9d7a759034120c43e2520fcbd998a8172c4bd233ba31645240724e9d4932e771",
+    "selected": "3ae85b5a1e828a4b3a79e6711502c0f1aedcbe726e250691e32bf07ef699052c"
+  },
+  "2x4608x16x2x80x96x144": {
+    "phase": "order",
+    "variant": "group_late",
+    "old": "289a7b5667a9d10c52ed77bca1e4e5d381f6d44770b566dcec10bd378ace1cd0",
+    "selected": "f66e27ecbb12515a55aacc7926ac242a2c4cbb201c7246c0b52c54b9252121dc"
+  },
+  "2x6144x32x8x96x128x192": {
+    "phase": "shift",
+    "variant": "after_load",
+    "old": "a9b1c23ced4670d46df9527e4a055656dd15cdc68b941edd689f5a2f3a60a89e",
+    "selected": "c8f5986863a307455d33f92efde917e680724257656f990937b10aa8a1bbcc95"
+  },
+  "1x7168x32x4x128x80x224": {
+    "phase": "order",
+    "variant": "group_late",
+    "old": "14310eb9b03bb2ea2bad5dd4023406f55b191eaa8bdfbd4a5d2ab75909424876",
+    "selected": "23454ff37d1a63cbb793987d57e4a3d8ec9f92909040add0e84c484bc6000e07"
+  }
+}

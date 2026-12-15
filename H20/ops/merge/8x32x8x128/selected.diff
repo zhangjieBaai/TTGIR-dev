@@ -1,0 +1,62 @@
+--- parent.ttgir
++++ selected.ttgir
+@@ -28,6 +28,14 @@
+ #loc144 = loc(callsite(#loc1 at #loc131))
+ module attributes {"ttg.num-ctas" = 1 : i32, "ttg.num-warps" = 1 : i32, ttg.target = "cuda:90", "ttg.threads-per-warp" = 32 : i32} {
+   tt.func public @_fwd_kernel_stage2(%Mid_O: !tt.ptr<f32> {tt.divisibility = 16 : i32} loc("Mid_O"(#loc)), %Mid_O_1: !tt.ptr<f32> {tt.divisibility = 16 : i32} loc("Mid_O_1"(#loc)), %O: !tt.ptr<bf16> {tt.divisibility = 16 : i32} loc("O"(#loc)), %v_scale: f32 loc("v_scale"(#loc)), %kv_indptr: !tt.ptr<i32> {tt.divisibility = 16 : i32} loc("kv_indptr"(#loc)), %num_kv_splits: !tt.ptr<i32> {tt.divisibility = 16 : i32} loc("num_kv_splits"(#loc)), %stride_mid_ob: i32 {tt.divisibility = 16 : i32} loc("stride_mid_ob"(#loc)), %stride_mid_oh: i32 {tt.divisibility = 16 : i32} loc("stride_mid_oh"(#loc)), %stride_mid_os: i32 {tt.divisibility = 16 : i32} loc("stride_mid_os"(#loc)), %stride_obs: i32 {tt.divisibility = 16 : i32} loc("stride_obs"(#loc)), %stride_oh: i32 {tt.divisibility = 16 : i32} loc("stride_oh"(#loc)), %stride_lse_b: i32 {tt.divisibility = 16 : i32} loc("stride_lse_b"(#loc)), %stride_gate_b: i32 {tt.divisibility = 16 : i32} loc("stride_gate_b"(#loc)), %stride_sink_b: i32 {tt.divisibility = 16 : i32} loc("stride_sink_b"(#loc))) attributes {noinline = false} {
++    %spec_stride_mid_ob = arith.constant 32768 : i32
++    %spec_stride_mid_oh = arith.constant 1024 : i32
++    %spec_stride_mid_os = arith.constant 128 : i32
++    %spec_stride_obs = arith.constant 4096 : i32
++    %spec_stride_oh = arith.constant 128 : i32
++    %spec_stride_lse_b = arith.constant 0 : i32
++    %spec_stride_gate_b = arith.constant 0 : i32
++    %spec_stride_sink_b = arith.constant 0 : i32
+     %cst = arith.constant dense<128> : tensor<128xi32, #blocked> loc(#loc1)
+     %cst_0 = arith.constant dense<128> : tensor<128xi32, #ttg.slice<{dim = 0, parent = #blocked1}>> loc(#loc1)
+     %cst_1 = arith.constant dense<8> : tensor<8xi32, #ttg.slice<{dim = 1, parent = #blocked1}>> loc(#loc1)
+@@ -57,9 +65,9 @@
+     %offs_d_16 = tt.make_range {end = 128 : i32, start = 0 : i32} : tensor<128xi32, #blocked> loc(#loc92)
+     %mask_d = arith.cmpi slt, %offs_d, %cst_0 : tensor<128xi32, #ttg.slice<{dim = 0, parent = #blocked1}>> loc(#loc93)
+     %mask_d_17 = arith.cmpi slt, %offs_d_16, %cst : tensor<128xi32, #blocked> loc(#loc93)
+-    %offs_v = arith.extsi %stride_mid_ob : i32 to i64 loc(#loc94)
++    %offs_v = arith.extsi %spec_stride_mid_ob : i32 to i64 loc(#loc94)
+     %offs_v_18 = arith.muli %cur_batch_10, %offs_v : i64 loc(#loc94)
+-    %offs_v_19 = arith.muli %cur_head, %stride_mid_oh : i32 loc(#loc95)
++    %offs_v_19 = arith.muli %cur_head, %spec_stride_mid_oh : i32 loc(#loc95)
+     %offs_v_20 = arith.extsi %offs_v_19 : i32 to i64 loc(#loc96)
+     %offs_v_21 = arith.addi %offs_v_18, %offs_v_20 : i64 loc(#loc96)
+     %offs_v_22 = arith.extsi %offs_d : tensor<128xi32, #ttg.slice<{dim = 0, parent = #blocked1}>> to tensor<128xi64, #ttg.slice<{dim = 0, parent = #blocked1}>> loc(#loc97)
+@@ -91,8 +99,8 @@
+     %valid_43 = arith.andi %valid, %valid_41 : tensor<8xi1, #ttg.slice<{dim = 1, parent = #blocked1}>> loc(#loc108)
+     %valid_44 = arith.andi %valid_34, %valid_42 : tensor<8xi1, #blocked2> loc(#loc108)
+     %tlogics = tt.addptr %Mid_O_1, %offs_logic : !tt.ptr<f32>, i64 loc(#loc109)
+-    %tlogics_45 = tt.splat %stride_mid_os : i32 -> tensor<8xi32, #ttg.slice<{dim = 1, parent = #blocked1}>> loc(#loc110)
+-    %tlogics_46 = tt.splat %stride_mid_os : i32 -> tensor<8xi32, #blocked2> loc(#loc110)
++    %tlogics_45 = tt.splat %spec_stride_mid_os : i32 -> tensor<8xi32, #ttg.slice<{dim = 1, parent = #blocked1}>> loc(#loc110)
++    %tlogics_46 = tt.splat %spec_stride_mid_os : i32 -> tensor<8xi32, #blocked2> loc(#loc110)
+     %tlogics_47 = arith.muli %splits, %tlogics_45 : tensor<8xi32, #ttg.slice<{dim = 1, parent = #blocked1}>> loc(#loc110)
+     %tlogics_48 = arith.muli %splits_30, %tlogics_46 : tensor<8xi32, #blocked2> loc(#loc110)
+     %tlogics_49 = arith.divsi %tlogics_47, %cst_2 : tensor<8xi32, #ttg.slice<{dim = 1, parent = #blocked1}>> loc(#loc111)
+@@ -112,7 +120,7 @@
+     %tvs_62 = tt.splat %Mid_O : !tt.ptr<f32> -> tensor<1x128x!tt.ptr<f32>, #blocked1> loc(#loc118)
+     %tvs_63 = tt.addptr %tvs_62, %tvs_61 : tensor<1x128x!tt.ptr<f32>, #blocked1>, tensor<1x128xi64, #blocked1> loc(#loc118)
+     %tvs_64 = tt.expand_dims %splits {axis = 1 : i32} : tensor<8xi32, #ttg.slice<{dim = 1, parent = #blocked1}>> -> tensor<8x1xi32, #blocked1> loc(#loc119)
+-    %tvs_65 = tt.splat %stride_mid_os : i32 -> tensor<8x1xi32, #blocked1> loc(#loc120)
++    %tvs_65 = tt.splat %spec_stride_mid_os : i32 -> tensor<8x1xi32, #blocked1> loc(#loc120)
+     %tvs_66 = arith.muli %tvs_64, %tvs_65 : tensor<8x1xi32, #blocked1> loc(#loc120)
+     %tvs_67 = tt.broadcast %tvs_63 : tensor<1x128x!tt.ptr<f32>, #blocked1> -> tensor<8x128x!tt.ptr<f32>, #blocked1> loc(#loc121)
+     %tvs_68 = tt.broadcast %tvs_66 : tensor<8x1xi32, #blocked1> -> tensor<8x128xi32, #blocked1> loc(#loc121)
+@@ -148,10 +156,10 @@
+     %out_81 = arith.divf %acc_80, %out : tensor<128xf32, #ttg.slice<{dim = 0, parent = #blocked1}>> loc(#loc132)
+     %out_82 = tt.splat %v_scale : f32 -> tensor<128xf32, #ttg.slice<{dim = 0, parent = #blocked1}>> loc(#loc133)
+     %out_83 = arith.mulf %out_81, %out_82 : tensor<128xf32, #ttg.slice<{dim = 0, parent = #blocked1}>> loc(#loc133)
+-    %0 = arith.extsi %stride_obs : i32 to i64 loc(#loc61)
++    %0 = arith.extsi %spec_stride_obs : i32 to i64 loc(#loc61)
+     %1 = arith.muli %cur_batch_10, %0 : i64 loc(#loc61)
+     %2 = tt.addptr %O, %1 : !tt.ptr<bf16>, i64 loc(#loc62)
+-    %3 = arith.muli %cur_head, %stride_oh : i32 loc(#loc63)
++    %3 = arith.muli %cur_head, %spec_stride_oh : i32 loc(#loc63)
+     %4 = tt.addptr %2, %3 : !tt.ptr<bf16>, i32 loc(#loc64)
+     %5 = tt.splat %4 : !tt.ptr<bf16> -> tensor<128x!tt.ptr<bf16>, #blocked> loc(#loc65)
+     %6 = tt.addptr %5, %offs_d_16 : tensor<128x!tt.ptr<bf16>, #blocked>, tensor<128xi32, #blocked> loc(#loc65)

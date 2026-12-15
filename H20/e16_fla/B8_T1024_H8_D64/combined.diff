@@ -1,0 +1,182 @@
+--- parent.ttgir
++++ combined.ttgir
+@@ -5,7 +5,7 @@
+ #mma = #ttg.nvidia_mma<{versionMajor = 3, versionMinor = 0, warpsPerCTA = [4, 1], instrShape = [16, 32, 16]}>
+ #shared = #ttg.swizzled_shared<{vec = 8, perPhase = 2, maxPhase = 4, order = [1, 0]}>
+ #shared1 = #ttg.nvmma_shared<{swizzlingByteWidth = 128, transposed = false, elementBitWidth = 16}>
+-#shared2 = #ttg.swizzled_shared<{vec = 1, perPhase = 1, maxPhase = 1, order = [1, 0]}>
++#shared2 = #ttg.swizzled_shared<{vec = 8, perPhase = 1, maxPhase = 8, order = [1, 0]}>
+ #shared3 = #ttg.nvmma_shared<{swizzlingByteWidth = 128, transposed = true, elementBitWidth = 16}>
+ #shared4 = #ttg.nvmma_shared<{swizzlingByteWidth = 64, transposed = false, elementBitWidth = 16}>
+ #shared5 = #ttg.swizzled_shared<{vec = 8, perPhase = 1, maxPhase = 8, order = [1, 0]}>
+@@ -136,7 +136,6 @@
+     %b_h1_70 = tt.splat %b_h1 : i1 -> tensor<64x32xi1, #blocked1> loc(#loc149)
+     %b_h1_71 = arith.andi %b_h1_70, %m_tv_61 : tensor<64x32xi1, #blocked1> loc(#loc149)
+     %b_v_72 = ttg.async_copy_global_to_local %p_u_68, %b_v_69 mask %b_h1_71 other %cst_7 {contiguity = 8 : i32} : tensor<64x32x!tt.ptr<bf16>, #blocked1> -> <64x32xbf16, #shared, #smem, mutable> loc(#loc144)
+-    %b_v_73 = ttg.async_commit_group tokens %b_v_72 loc(#loc144)
+     %p_w_74 = tt.addptr %p_w, %p_u_65 : tensor<64x1x!tt.ptr<bf16>, #blocked2>, tensor<64x1xi64, #blocked2> loc(#loc133)
+     %p_w_75 = tt.broadcast %p_w_74 : tensor<64x1x!tt.ptr<bf16>, #blocked2> -> tensor<64x64x!tt.ptr<bf16>, #blocked2> loc(#loc153)
+     %p_w_76 = tt.addptr %p_w_75, %m_A_40 : tensor<64x64x!tt.ptr<bf16>, #blocked2>, tensor<64x64xi32, #blocked2> loc(#loc153)
+@@ -149,17 +148,14 @@
+     %b_h1_83 = tt.splat %b_h1 : i1 -> tensor<64x64xi1, #blocked2> loc(#loc149)
+     %b_h1_84 = arith.andi %b_h1_83, %b_w_81 : tensor<64x64xi1, #blocked2> loc(#loc149)
+     %b_w_85 = ttg.async_copy_global_to_local %p_w_76, %b_w_82 mask %b_h1_84 other %cst_9 {contiguity = 8 : i32} : tensor<64x64x!tt.ptr<bf16>, #blocked2> -> <64x64xbf16, #shared1, #smem, mutable> loc(#loc145)
+-    %b_w_86 = ttg.async_commit_group tokens %b_w_85 loc(#loc145)
+     %b_q_87 = ttg.memdesc_index %b_q[%c0_i32] : !ttg.memdesc<3x64x64xbf16, #shared1, #smem, mutable> -> !ttg.memdesc<64x64xbf16, #shared1, #smem, mutable> loc(#loc146)
+     %b_q_88 = ttg.async_copy_global_to_local %p_q_79, %b_q_87 mask %b_h1_84 other %cst_9 {contiguity = 8 : i32} : tensor<64x64x!tt.ptr<bf16>, #blocked2> -> <64x64xbf16, #shared1, #smem, mutable> loc(#loc146)
+-    %b_q_89 = ttg.async_commit_group tokens %b_q_88 loc(#loc146)
+     %p_Aqk_90 = tt.addptr %p_Aqk, %p_u_65 : tensor<64x1x!tt.ptr<bf16>, #blocked2>, tensor<64x1xi64, #blocked2> loc(#loc137)
+     %p_Aqk_91 = tt.broadcast %p_Aqk_90 : tensor<64x1x!tt.ptr<bf16>, #blocked2> -> tensor<64x64x!tt.ptr<bf16>, #blocked2> loc(#loc155)
+     %p_Aqk_92 = tt.addptr %p_Aqk_91, %m_A_40 : tensor<64x64x!tt.ptr<bf16>, #blocked2>, tensor<64x64xi32, #blocked2> loc(#loc155)
+     %b_Aqk_93 = ttg.memdesc_index %b_Aqk[%c0_i32] : !ttg.memdesc<2x64x64xbf16, #shared2, #smem, mutable> -> !ttg.memdesc<64x64xbf16, #shared2, #smem, mutable> loc(#loc147)
+     %b_h1_94 = arith.andi %b_h1_83, %b_w_80 : tensor<64x64xi1, #blocked2> loc(#loc149)
+     %b_Aqk_95 = ttg.async_copy_global_to_local %p_Aqk_92, %b_Aqk_93 mask %b_h1_94 other %cst_9 {contiguity = 8 : i32} : tensor<64x64x!tt.ptr<bf16>, #blocked2> -> <64x64xbf16, #shared2, #smem, mutable> loc(#loc147)
+-    %b_Aqk_96 = ttg.async_commit_group tokens %b_Aqk_95 loc(#loc147)
+     %p_k_97 = tt.expand_dims %o_t_43 {axis = 0 : i32} : tensor<64xi64, #ttg.slice<{dim = 0, parent = #blocked}>> -> tensor<1x64xi64, #blocked> loc(#loc156)
+     %p_k_98 = arith.muli %p_k_97, %cst_1 : tensor<1x64xi64, #blocked> loc(#loc157)
+     %p_k_99 = tt.broadcast %p_k_98 : tensor<1x64xi64, #blocked> -> tensor<64x64xi64, #blocked> loc(#loc141)
+@@ -171,7 +167,7 @@
+     %b_h1_105 = tt.splat %b_h1 : i1 -> tensor<64x64xi1, #blocked> loc(#loc149)
+     %b_h1_106 = arith.andi %b_h1_105, %b_k_103 : tensor<64x64xi1, #blocked> loc(#loc149)
+     %b_k_107 = ttg.async_copy_global_to_local %p_k_100, %b_k_104 mask %b_h1_106 other %cst_8 {contiguity = 8 : i32} : tensor<64x64x!tt.ptr<bf16>, #blocked> -> <64x64xbf16, #shared3, #smem, mutable> loc(#loc148)
+-    %b_k_108 = ttg.async_commit_group tokens %b_k_107 loc(#loc148)
++    %b_k_108 = ttg.async_commit_group tokens %b_v_72, %b_w_85, %b_q_88, %b_Aqk_95, %b_k_107 loc(#loc148)
+     %b_h1_109 = arith.cmpi sgt, %NT_16, %c1_i64 : i64 loc(#loc149)
+     %o_t_110 = arith.addi %o_t, %cst_11 : tensor<64xi64, #ttg.slice<{dim = 1, parent = #blocked1}>> loc(#loc126)
+     %o_t_111 = arith.addi %o_t_42, %cst_12 : tensor<64xi64, #ttg.slice<{dim = 1, parent = #blocked2}>> loc(#loc126)
+@@ -194,7 +190,6 @@
+     %b_h1_128 = tt.splat %b_h1_109 : i1 -> tensor<64x32xi1, #blocked1> loc(#loc149)
+     %b_h1_129 = arith.andi %b_h1_128, %m_tv_119 : tensor<64x32xi1, #blocked1> loc(#loc149)
+     %b_v_130 = ttg.async_copy_global_to_local %p_u_126, %b_v_127 mask %b_h1_129 other %cst_7 {contiguity = 8 : i32} : tensor<64x32x!tt.ptr<bf16>, #blocked1> -> <64x32xbf16, #shared, #smem, mutable> loc(#loc144)
+-    %b_v_131 = ttg.async_commit_group tokens %b_v_130 loc(#loc144)
+     %p_w_132 = tt.addptr %p_w, %p_u_123 : tensor<64x1x!tt.ptr<bf16>, #blocked2>, tensor<64x1xi64, #blocked2> loc(#loc133)
+     %p_w_133 = tt.broadcast %p_w_132 : tensor<64x1x!tt.ptr<bf16>, #blocked2> -> tensor<64x64x!tt.ptr<bf16>, #blocked2> loc(#loc153)
+     %p_w_134 = tt.addptr %p_w_133, %m_A_40 : tensor<64x64x!tt.ptr<bf16>, #blocked2>, tensor<64x64xi32, #blocked2> loc(#loc153)
+@@ -207,17 +202,14 @@
+     %b_h1_141 = tt.splat %b_h1_109 : i1 -> tensor<64x64xi1, #blocked2> loc(#loc149)
+     %b_h1_142 = arith.andi %b_h1_141, %b_w_139 : tensor<64x64xi1, #blocked2> loc(#loc149)
+     %b_w_143 = ttg.async_copy_global_to_local %p_w_134, %b_w_140 mask %b_h1_142 other %cst_9 {contiguity = 8 : i32} : tensor<64x64x!tt.ptr<bf16>, #blocked2> -> <64x64xbf16, #shared1, #smem, mutable> loc(#loc145)
+-    %b_w_144 = ttg.async_commit_group tokens %b_w_143 loc(#loc145)
+     %b_q_145 = ttg.memdesc_index %b_q[%c1_i32] : !ttg.memdesc<3x64x64xbf16, #shared1, #smem, mutable> -> !ttg.memdesc<64x64xbf16, #shared1, #smem, mutable> loc(#loc146)
+     %b_q_146 = ttg.async_copy_global_to_local %p_q_137, %b_q_145 mask %b_h1_142 other %cst_9 {contiguity = 8 : i32} : tensor<64x64x!tt.ptr<bf16>, #blocked2> -> <64x64xbf16, #shared1, #smem, mutable> loc(#loc146)
+-    %b_q_147 = ttg.async_commit_group tokens %b_q_146 loc(#loc146)
+     %p_Aqk_148 = tt.addptr %p_Aqk, %p_u_123 : tensor<64x1x!tt.ptr<bf16>, #blocked2>, tensor<64x1xi64, #blocked2> loc(#loc137)
+     %p_Aqk_149 = tt.broadcast %p_Aqk_148 : tensor<64x1x!tt.ptr<bf16>, #blocked2> -> tensor<64x64x!tt.ptr<bf16>, #blocked2> loc(#loc155)
+     %p_Aqk_150 = tt.addptr %p_Aqk_149, %m_A_40 : tensor<64x64x!tt.ptr<bf16>, #blocked2>, tensor<64x64xi32, #blocked2> loc(#loc155)
+     %b_Aqk_151 = ttg.memdesc_index %b_Aqk[%c1_i32] : !ttg.memdesc<2x64x64xbf16, #shared2, #smem, mutable> -> !ttg.memdesc<64x64xbf16, #shared2, #smem, mutable> loc(#loc147)
+     %b_h1_152 = arith.andi %b_h1_141, %b_w_138 : tensor<64x64xi1, #blocked2> loc(#loc149)
+     %b_Aqk_153 = ttg.async_copy_global_to_local %p_Aqk_150, %b_Aqk_151 mask %b_h1_152 other %cst_9 {contiguity = 8 : i32} : tensor<64x64x!tt.ptr<bf16>, #blocked2> -> <64x64xbf16, #shared2, #smem, mutable> loc(#loc147)
+-    %b_Aqk_154 = ttg.async_commit_group tokens %b_Aqk_153 loc(#loc147)
+     %p_k_155 = tt.expand_dims %o_t_112 {axis = 0 : i32} : tensor<64xi64, #ttg.slice<{dim = 0, parent = #blocked}>> -> tensor<1x64xi64, #blocked> loc(#loc156)
+     %p_k_156 = arith.muli %p_k_155, %cst_1 : tensor<1x64xi64, #blocked> loc(#loc157)
+     %p_k_157 = tt.broadcast %p_k_156 : tensor<1x64xi64, #blocked> -> tensor<64x64xi64, #blocked> loc(#loc141)
+@@ -229,8 +221,16 @@
+     %b_h1_163 = tt.splat %b_h1_109 : i1 -> tensor<64x64xi1, #blocked> loc(#loc149)
+     %b_h1_164 = arith.andi %b_h1_163, %b_k_161 : tensor<64x64xi1, #blocked> loc(#loc149)
+     %b_k_165 = ttg.async_copy_global_to_local %p_k_158, %b_k_162 mask %b_h1_164 other %cst_8 {contiguity = 8 : i32} : tensor<64x64x!tt.ptr<bf16>, #blocked> -> <64x64xbf16, #shared3, #smem, mutable> loc(#loc148)
+-    %b_k_166 = ttg.async_commit_group tokens %b_k_165 loc(#loc148)
+-    %b_h1_167:21 = scf.for %b_h1_169 = %c0_i64 to %NT_16 step %c1_i64 iter_args(%arg10 = %cst_10, %b_h1_170 = %c1_i32, %b_h1_171 = %c-1_i32, %b_h1_172 = %c1_i32, %b_h1_173 = %c-1_i32, %b_v_174 = %b_v_73, %b_v_175 = %b_v_131, %b_w_176 = %b_w_86, %b_w_177 = %b_w_144, %b_q_178 = %b_q_89, %b_q_179 = %b_q_147, %b_Aqk_180 = %b_Aqk_96, %b_Aqk_181 = %b_Aqk_154, %b_w_182 = %b_w_80, %b_w_183 = %b_w_138, %p_u_184 = %p_u_64, %p_u_185 = %p_u_122, %m_tv_186 = %m_tv_61, %m_tv_187 = %m_tv_119, %b_k_188 = %b_k_108, %b_k_189 = %b_k_166) -> (tensor<64x32xf32, #mma>, i32, i32, i32, i32, !ttg.async.token, !ttg.async.token, !ttg.async.token, !ttg.async.token, !ttg.async.token, !ttg.async.token, !ttg.async.token, !ttg.async.token, tensor<64x64xi1, #blocked2>, tensor<64x64xi1, #blocked2>, tensor<64x1xi64, #blocked1>, tensor<64x1xi64, #blocked1>, tensor<64x32xi1, #blocked1>, tensor<64x32xi1, #blocked1>, !ttg.async.token, !ttg.async.token)  : i64 {
++    %b_k_166 = ttg.async_commit_group tokens %b_v_130, %b_w_143, %b_q_146, %b_Aqk_153, %b_k_165 loc(#loc148)
++    %tri_i = tt.make_range {end = 64 : i32, start = 0 : i32} : tensor<64xi32, #ttg.slice<{dim = 1, parent = #ttg.dot_op<{opIdx = 0, parent = #mma, kWidth = 2}>}>>
++    %tri_i_v = tt.expand_dims %tri_i {axis = 1 : i32} : tensor<64xi32, #ttg.slice<{dim = 1, parent = #ttg.dot_op<{opIdx = 0, parent = #mma, kWidth = 2}>}>> -> tensor<64x1xi32, #ttg.dot_op<{opIdx = 0, parent = #mma, kWidth = 2}>>
++    %tri_i_mat = tt.broadcast %tri_i_v : tensor<64x1xi32, #ttg.dot_op<{opIdx = 0, parent = #mma, kWidth = 2}>> -> tensor<64x64xi32, #ttg.dot_op<{opIdx = 0, parent = #mma, kWidth = 2}>>
++    %tri_j = tt.make_range {end = 64 : i32, start = 0 : i32} : tensor<64xi32, #ttg.slice<{dim = 0, parent = #ttg.dot_op<{opIdx = 0, parent = #mma, kWidth = 2}>}>>
++    %tri_j_v = tt.expand_dims %tri_j {axis = 0 : i32} : tensor<64xi32, #ttg.slice<{dim = 0, parent = #ttg.dot_op<{opIdx = 0, parent = #mma, kWidth = 2}>}>> -> tensor<1x64xi32, #ttg.dot_op<{opIdx = 0, parent = #mma, kWidth = 2}>>
++    %tri_j_mat = tt.broadcast %tri_j_v : tensor<1x64xi32, #ttg.dot_op<{opIdx = 0, parent = #mma, kWidth = 2}>> -> tensor<64x64xi32, #ttg.dot_op<{opIdx = 0, parent = #mma, kWidth = 2}>>
++    %tri_keep = arith.cmpi sge, %tri_i_mat, %tri_j_mat : tensor<64x64xi32, #ttg.dot_op<{opIdx = 0, parent = #mma, kWidth = 2}>>
++    %tri_zero = arith.constant dense<0.000000e+00> : tensor<64x64xbf16, #ttg.dot_op<{opIdx = 0, parent = #mma, kWidth = 2}>>
++    %b_h1_167:21 = scf.for %b_h1_169 = %c0_i64 to %NT_16 step %c1_i64 iter_args(%arg10 = %cst_10, %b_h1_170 = %c1_i32, %b_h1_171 = %c-1_i32, %b_h1_172 = %c1_i32, %b_h1_173 = %c-1_i32, %b_v_174 = %b_k_108, %b_v_175 = %b_k_166, %b_w_176 = %b_k_108, %b_w_177 = %b_k_166, %b_q_178 = %b_k_108, %b_q_179 = %b_k_166, %b_Aqk_180 = %b_k_108, %b_Aqk_181 = %b_k_166, %b_w_182 = %b_w_80, %b_w_183 = %b_w_138, %p_u_184 = %p_u_64, %p_u_185 = %p_u_122, %m_tv_186 = %m_tv_61, %m_tv_187 = %m_tv_119, %b_k_188 = %b_k_108, %b_k_189 = %b_k_166) -> (tensor<64x32xf32, #mma>, i32, i32, i32, i32, !ttg.async.token, !ttg.async.token, !ttg.async.token, !ttg.async.token, !ttg.async.token, !ttg.async.token, !ttg.async.token, !ttg.async.token, tensor<64x64xi1, #blocked2>, tensor<64x64xi1, #blocked2>, tensor<64x1xi64, #blocked1>, tensor<64x1xi64, #blocked1>, tensor<64x32xi1, #blocked1>, tensor<64x32xi1, #blocked1>, !ttg.async.token, !ttg.async.token)  : i64 {
+       %b_h1_190 = arith.subi %NT_16, %c2_i64 : i64 loc(#loc149)
+       %b_h1_191 = arith.cmpi slt, %b_h1_169, %b_h1_190 : i64 loc(#loc149)
+       %b_h1_192 = arith.addi %b_h1_173, %c1_i32 : i32 loc(#loc149)
+@@ -243,7 +243,13 @@
+       %last_idx_198 = arith.muli %last_idx, %c64_i64 : i64 loc(#loc160)
+       %last_idx_199 = arith.minsi %last_idx_198, %T_15 : i64 loc(#loc161)
+       %last_idx_200 = arith.subi %last_idx_199, %c1_i64 : i64 loc(#loc162)
+-      %b_v_201 = ttg.async_wait %b_v_174, %b_w_176, %b_q_178, %b_Aqk_180, %b_k_188 {num = 5 : i32} loc(#loc144)
++      %p_gk_last = arith.muli %last_idx_200, %c512_i64 : i64 loc(#loc173)
++      %p_gk_last_228 = arith.addi %q_19, %p_gk_last : i64 loc(#loc187)
++      %p_gk_last_229 = tt.addptr %gk, %p_gk_last_228 : !tt.ptr<f32>, i64 loc(#loc187)
++      %b_gk_last1 = tt.splat %p_gk_last_229 : !tt.ptr<f32> -> tensor<64x!tt.ptr<f32>, #ttg.slice<{dim = 1, parent = #mma}>> loc(#loc176)
++      %b_gk_last1_231 = tt.addptr %b_gk_last1, %o_k1_32 : tensor<64x!tt.ptr<f32>, #ttg.slice<{dim = 1, parent = #mma}>>, tensor<64xi32, #ttg.slice<{dim = 1, parent = #mma}>> loc(#loc176)
++      %b_gk_last1_232 = tt.load %b_gk_last1_231, %m_k1_36, %cst_0 : tensor<64x!tt.ptr<f32>, #ttg.slice<{dim = 1, parent = #mma}>> loc(#loc177)
++      %b_v_201 = ttg.async_wait %b_v_174, %b_w_176, %b_q_178, %b_Aqk_180, %b_k_188 {num = 1 : i32} loc(#loc144)
+       %b_v_202 = ttg.memdesc_index %b_v[%b_h1_197] : !ttg.memdesc<2x64x32xbf16, #shared, #smem, mutable> -> !ttg.memdesc<64x32xbf16, #shared, #smem, mutable> loc(#loc144)
+       %b_v_203 = ttg.local_load %b_v_202 token %b_v_201 : !ttg.memdesc<64x32xbf16, #shared, #smem, mutable> -> tensor<64x32xbf16, #mma> loc(#loc163)
+       %b_v_204 = arith.extf %b_v_203 : tensor<64x32xbf16, #mma> to tensor<64x32xf32, #mma> loc(#loc163)
+@@ -253,20 +259,17 @@
+       %b_v_208 = ttg.local_alloc %b_v_207 : (tensor<64x32xbf16, #mma>) -> !ttg.memdesc<64x32xbf16, #shared4, #smem> loc(#loc164)
+       ttng.fence_async_shared {bCluster = false} loc(#loc165)
+       %b_v_209 = ttng.warp_group_dot %b_w_205, %b_v_208, %cst_10 {inputPrecision = 0 : i32, isAsync = true} : !ttg.memdesc<64x64xbf16, #shared1, #smem, mutable> * !ttg.memdesc<64x32xbf16, #shared4, #smem> -> tensor<64x32xf32, #mma> loc(#loc165)
+-      %b_v_210:3 = ttng.warp_group_dot_wait %b_v_209, %b_w_205, %b_v_208 {pendings = 0 : i32} : tensor<64x32xf32, #mma>, !ttg.memdesc<64x64xbf16, #shared1, #smem, mutable>, !ttg.memdesc<64x32xbf16, #shared4, #smem> loc(#loc165)
+-      %b_v_211 = arith.subf %b_v_204, %b_v_210#0 : tensor<64x32xf32, #mma> loc(#loc166)
+       ttng.fence_async_shared {bCluster = false} loc(#loc167)
+       %b_o_212 = ttng.warp_group_dot %b_q_206, %b_v_208, %cst_10 {inputPrecision = 0 : i32, isAsync = true} : !ttg.memdesc<64x64xbf16, #shared1, #smem, mutable> * !ttg.memdesc<64x32xbf16, #shared4, #smem> -> tensor<64x32xf32, #mma> loc(#loc167)
++      %b_v_210:3 = ttng.warp_group_dot_wait %b_v_209, %b_w_205, %b_v_208 {pendings = 1 : i32} : tensor<64x32xf32, #mma>, !ttg.memdesc<64x64xbf16, #shared1, #smem, mutable>, !ttg.memdesc<64x32xbf16, #shared4, #smem> loc(#loc165)
++      %b_v_211 = arith.subf %b_v_204, %b_v_210#0 : tensor<64x32xf32, #mma> loc(#loc166)
+       %b_o_213:3 = ttng.warp_group_dot_wait %b_o_212, %b_q_206, %b_v_208 {pendings = 0 : i32} : tensor<64x32xf32, #mma>, !ttg.memdesc<64x64xbf16, #shared1, #smem, mutable>, !ttg.memdesc<64x32xbf16, #shared4, #smem> loc(#loc167)
+       %b_v_214 = arith.truncf %b_v_211 : tensor<64x32xf32, #mma> to tensor<64x32xbf16, #mma> loc(#loc168)
+       %b_v_215 = ttg.local_alloc %b_v_214 : (tensor<64x32xbf16, #mma>) -> !ttg.memdesc<64x32xbf16, #shared4, #smem> loc(#loc168)
+       %b_Aqk_216 = ttg.memdesc_index %b_Aqk[%b_h1_197] : !ttg.memdesc<2x64x64xbf16, #shared2, #smem, mutable> -> !ttg.memdesc<64x64xbf16, #shared2, #smem, mutable> loc(#loc147)
+-      %b_Aqk_217 = ttg.local_load %b_Aqk_216 token %b_v_201 : !ttg.memdesc<64x64xbf16, #shared2, #smem, mutable> -> tensor<64x64xbf16, #blocked2> loc(#loc147)
+-      %b_Aqk_218 = arith.andi %b_w_182, %m_A_41 : tensor<64x64xi1, #blocked2> loc(#loc169)
+-      %b_Aqk_219 = arith.select %b_Aqk_218, %b_Aqk_217, %cst_9 : tensor<64x64xi1, #blocked2>, tensor<64x64xbf16, #blocked2> loc(#loc170)
+-      %b_Aqk_220 = ttg.local_alloc %b_Aqk_219 : (tensor<64x64xbf16, #blocked2>) -> !ttg.memdesc<64x64xbf16, #shared5, #smem> loc(#loc170)
++      %b_Aqk_217 = ttg.local_load %b_Aqk_216 token %b_v_201 : !ttg.memdesc<64x64xbf16, #shared2, #smem, mutable> -> tensor<64x64xbf16, #ttg.dot_op<{opIdx = 0, parent = #mma, kWidth = 2}>>
+       %b_o_221 = arith.mulf %b_o_213#0, %b_o : tensor<64x32xf32, #mma> loc(#loc138)
+-      %b_Aqk_222 = ttg.local_load %b_Aqk_220 : !ttg.memdesc<64x64xbf16, #shared5, #smem> -> tensor<64x64xbf16, #ttg.dot_op<{opIdx = 0, parent = #mma, kWidth = 2}>> loc(#loc170)
++      %b_Aqk_222 = arith.select %tri_keep, %b_Aqk_217, %tri_zero : tensor<64x64xi1, #ttg.dot_op<{opIdx = 0, parent = #mma, kWidth = 2}>>, tensor<64x64xbf16, #ttg.dot_op<{opIdx = 0, parent = #mma, kWidth = 2}>>
+       ttng.fence_async_shared {bCluster = false} loc(#loc171)
+       %b_o_223 = ttng.warp_group_dot %b_Aqk_222, %b_v_215, %b_o_221 {inputPrecision = 0 : i32, isAsync = true} : tensor<64x64xbf16, #ttg.dot_op<{opIdx = 0, parent = #mma, kWidth = 2}>> * !ttg.memdesc<64x32xbf16, #shared4, #smem> -> tensor<64x32xf32, #mma> loc(#loc171)
+       %b_o_224:2 = ttng.warp_group_dot_wait %b_o_223, %b_v_215 {pendings = 0 : i32} : tensor<64x32xf32, #mma>, !ttg.memdesc<64x32xbf16, #shared4, #smem> loc(#loc171)
+@@ -276,13 +279,7 @@
+       %5 = arith.truncf %b_o_224#0 : tensor<64x32xf32, #mma> to tensor<64x32xbf16, #mma> loc(#loc79)
+       %6 = ttg.convert_layout %5 : tensor<64x32xbf16, #mma> -> tensor<64x32xbf16, #blocked1> loc(#loc80)
+       tt.store %p_o_227, %6, %m_tv_186 : tensor<64x32x!tt.ptr<bf16>, #blocked1> loc(#loc80)
+-      %p_gk_last = arith.muli %last_idx_200, %c512_i64 : i64 loc(#loc173)
+-      %p_gk_last_228 = arith.addi %q_19, %p_gk_last : i64 loc(#loc187)
+-      %p_gk_last_229 = tt.addptr %gk, %p_gk_last_228 : !tt.ptr<f32>, i64 loc(#loc187)
+       %b_k_230 = ttg.memdesc_index %b_k_54[%b_h1_194] : !ttg.memdesc<3x64x64xbf16, #shared3, #smem, mutable> -> !ttg.memdesc<64x64xbf16, #shared3, #smem, mutable> loc(#loc148)
+-      %b_gk_last1 = tt.splat %p_gk_last_229 : !tt.ptr<f32> -> tensor<64x!tt.ptr<f32>, #ttg.slice<{dim = 1, parent = #mma}>> loc(#loc176)
+-      %b_gk_last1_231 = tt.addptr %b_gk_last1, %o_k1_32 : tensor<64x!tt.ptr<f32>, #ttg.slice<{dim = 1, parent = #mma}>>, tensor<64xi32, #ttg.slice<{dim = 1, parent = #mma}>> loc(#loc176)
+-      %b_gk_last1_232 = tt.load %b_gk_last1_231, %m_k1_36, %cst_0 : tensor<64x!tt.ptr<f32>, #ttg.slice<{dim = 1, parent = #mma}>> loc(#loc177)
+       %b_h1_233 = math.exp2 %b_gk_last1_232 : tensor<64xf32, #ttg.slice<{dim = 1, parent = #mma}>> loc(#loc188)
+       %b_h1_234 = tt.expand_dims %b_h1_233 {axis = 1 : i32} : tensor<64xf32, #ttg.slice<{dim = 1, parent = #mma}>> -> tensor<64x1xf32, #mma> loc(#loc179)
+       %b_h1_235 = tt.broadcast %b_h1_234 : tensor<64x1xf32, #mma> -> tensor<64x32xf32, #mma> loc(#loc180)
+@@ -322,7 +319,6 @@
+       %b_h1_268 = tt.splat %b_h1_191 : i1 -> tensor<64x32xi1, #blocked1> loc(#loc149)
+       %b_h1_269 = arith.andi %b_h1_268, %m_tv_259 : tensor<64x32xi1, #blocked1> loc(#loc149)
+       %b_v_270 = ttg.async_copy_global_to_local %p_u_266, %b_v_267 mask %b_h1_269 other %cst_7 {contiguity = 8 : i32} : tensor<64x32x!tt.ptr<bf16>, #blocked1> -> <64x32xbf16, #shared, #smem, mutable> loc(#loc144)
+-      %b_v_271 = ttg.async_commit_group tokens %b_v_270 loc(#loc144)
+       %p_w_272 = tt.addptr %p_w, %p_u_263 : tensor<64x1x!tt.ptr<bf16>, #blocked2>, tensor<64x1xi64, #blocked2> loc(#loc133)
+       %p_w_273 = tt.broadcast %p_w_272 : tensor<64x1x!tt.ptr<bf16>, #blocked2> -> tensor<64x64x!tt.ptr<bf16>, #blocked2> loc(#loc153)
+       %p_w_274 = tt.addptr %p_w_273, %m_A_40 : tensor<64x64x!tt.ptr<bf16>, #blocked2>, tensor<64x64xi32, #blocked2> loc(#loc153)
+@@ -335,17 +331,14 @@
+       %b_h1_281 = tt.splat %b_h1_191 : i1 -> tensor<64x64xi1, #blocked2> loc(#loc149)
+       %b_h1_282 = arith.andi %b_h1_281, %b_w_279 : tensor<64x64xi1, #blocked2> loc(#loc149)
+       %b_w_283 = ttg.async_copy_global_to_local %p_w_274, %b_w_280 mask %b_h1_282 other %cst_9 {contiguity = 8 : i32} : tensor<64x64x!tt.ptr<bf16>, #blocked2> -> <64x64xbf16, #shared1, #smem, mutable> loc(#loc145)
+-      %b_w_284 = ttg.async_commit_group tokens %b_w_283 loc(#loc145)
+       %b_q_285 = ttg.memdesc_index %b_q[%b_h1_241] : !ttg.memdesc<3x64x64xbf16, #shared1, #smem, mutable> -> !ttg.memdesc<64x64xbf16, #shared1, #smem, mutable> loc(#loc146)
+       %b_q_286 = ttg.async_copy_global_to_local %p_q_277, %b_q_285 mask %b_h1_282 other %cst_9 {contiguity = 8 : i32} : tensor<64x64x!tt.ptr<bf16>, #blocked2> -> <64x64xbf16, #shared1, #smem, mutable> loc(#loc146)
+-      %b_q_287 = ttg.async_commit_group tokens %b_q_286 loc(#loc146)
+       %p_Aqk_288 = tt.addptr %p_Aqk, %p_u_263 : tensor<64x1x!tt.ptr<bf16>, #blocked2>, tensor<64x1xi64, #blocked2> loc(#loc137)
+       %p_Aqk_289 = tt.broadcast %p_Aqk_288 : tensor<64x1x!tt.ptr<bf16>, #blocked2> -> tensor<64x64x!tt.ptr<bf16>, #blocked2> loc(#loc155)
+       %p_Aqk_290 = tt.addptr %p_Aqk_289, %m_A_40 : tensor<64x64x!tt.ptr<bf16>, #blocked2>, tensor<64x64xi32, #blocked2> loc(#loc155)
+       %b_Aqk_291 = ttg.memdesc_index %b_Aqk[%b_h1_244] : !ttg.memdesc<2x64x64xbf16, #shared2, #smem, mutable> -> !ttg.memdesc<64x64xbf16, #shared2, #smem, mutable> loc(#loc147)
+       %b_h1_292 = arith.andi %b_h1_281, %b_w_278 : tensor<64x64xi1, #blocked2> loc(#loc149)
+       %b_Aqk_293 = ttg.async_copy_global_to_local %p_Aqk_290, %b_Aqk_291 mask %b_h1_292 other %cst_9 {contiguity = 8 : i32} : tensor<64x64x!tt.ptr<bf16>, #blocked2> -> <64x64xbf16, #shared2, #smem, mutable> loc(#loc147)
+-      %b_Aqk_294 = ttg.async_commit_group tokens %b_Aqk_293 loc(#loc147)
+       %p_k_295 = tt.expand_dims %o_t_252 {axis = 0 : i32} : tensor<64xi64, #ttg.slice<{dim = 0, parent = #blocked}>> -> tensor<1x64xi64, #blocked> loc(#loc156)
+       %p_k_296 = arith.muli %p_k_295, %cst_1 : tensor<1x64xi64, #blocked> loc(#loc157)
+       %p_k_297 = tt.broadcast %p_k_296 : tensor<1x64xi64, #blocked> -> tensor<64x64xi64, #blocked> loc(#loc141)
+@@ -357,8 +350,8 @@
+       %b_h1_303 = tt.splat %b_h1_191 : i1 -> tensor<64x64xi1, #blocked> loc(#loc149)
+       %b_h1_304 = arith.andi %b_h1_303, %b_k_301 : tensor<64x64xi1, #blocked> loc(#loc149)
+       %b_k_305 = ttg.async_copy_global_to_local %p_k_298, %b_k_302 mask %b_h1_304 other %cst_8 {contiguity = 8 : i32} : tensor<64x64x!tt.ptr<bf16>, #blocked> -> <64x64xbf16, #shared3, #smem, mutable> loc(#loc148)
+-      %b_k_306 = ttg.async_commit_group tokens %b_k_305 loc(#loc148)
+-      scf.yield %b_h1_238#0, %b_h1_244, %b_h1_197, %b_h1_241, %b_h1_194, %b_v_175, %b_v_271, %b_w_177, %b_w_284, %b_q_179, %b_q_287, %b_Aqk_181, %b_Aqk_294, %b_w_183, %b_w_278, %p_u_185, %p_u_262, %m_tv_187, %m_tv_259, %b_k_189, %b_k_306 : tensor<64x32xf32, #mma>, i32, i32, i32, i32, !ttg.async.token, !ttg.async.token, !ttg.async.token, !ttg.async.token, !ttg.async.token, !ttg.async.token, !ttg.async.token, !ttg.async.token, tensor<64x64xi1, #blocked2>, tensor<64x64xi1, #blocked2>, tensor<64x1xi64, #blocked1>, tensor<64x1xi64, #blocked1>, tensor<64x32xi1, #blocked1>, tensor<64x32xi1, #blocked1>, !ttg.async.token, !ttg.async.token loc(#loc149)
++      %b_k_306 = ttg.async_commit_group tokens %b_v_270, %b_w_283, %b_q_286, %b_Aqk_293, %b_k_305 loc(#loc148)
++      scf.yield %b_h1_238#0, %b_h1_244, %b_h1_197, %b_h1_241, %b_h1_194, %b_v_175, %b_k_306, %b_w_177, %b_k_306, %b_q_179, %b_k_306, %b_Aqk_181, %b_k_306, %b_w_183, %b_w_278, %p_u_185, %p_u_262, %m_tv_187, %m_tv_259, %b_k_189, %b_k_306 : tensor<64x32xf32, #mma>, i32, i32, i32, i32, !ttg.async.token, !ttg.async.token, !ttg.async.token, !ttg.async.token, !ttg.async.token, !ttg.async.token, !ttg.async.token, !ttg.async.token, tensor<64x64xi1, #blocked2>, tensor<64x64xi1, #blocked2>, tensor<64x1xi64, #blocked1>, tensor<64x1xi64, #blocked1>, tensor<64x32xi1, #blocked1>, tensor<64x32xi1, #blocked1>, !ttg.async.token, !ttg.async.token loc(#loc149)
+     } loc(#loc149)
+     %b_h1_168 = ttg.async_wait {num = 0 : i32} loc(#loc149)
+     ttg.local_dealloc %b_k_54 : !ttg.memdesc<3x64x64xbf16, #shared3, #smem, mutable> loc(#loc149)

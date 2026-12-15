@@ -1,0 +1,82 @@
+--- parent.ttgir
++++ selected.ttgir
+@@ -17,6 +17,7 @@
+ #loc109 = loc("T"(#loc))
+ module attributes {"ttg.num-ctas" = 1 : i32, "ttg.num-warps" = 8 : i32, ttg.target = "cuda:90", "ttg.threads-per-warp" = 32 : i32} {
+   tt.func public @chunk_kda_fwd_kernel_wy(%q: !tt.ptr<bf16> {tt.divisibility = 16 : i32} loc("q"(#loc)), %k: !tt.ptr<bf16> {tt.divisibility = 16 : i32} loc("k"(#loc)), %qg: !tt.ptr<bf16> {tt.divisibility = 16 : i32} loc("qg"(#loc)), %kg: !tt.ptr<bf16> {tt.divisibility = 16 : i32} loc("kg"(#loc)), %v: !tt.ptr<bf16> {tt.divisibility = 16 : i32} loc("v"(#loc)), %beta: !tt.ptr<f32> {tt.divisibility = 16 : i32} loc("beta"(#loc)), %w: !tt.ptr<bf16> {tt.divisibility = 16 : i32} loc("w"(#loc)), %u: !tt.ptr<bf16> {tt.divisibility = 16 : i32} loc("u"(#loc)), %A: !tt.ptr<bf16> {tt.divisibility = 16 : i32} loc("A"(#loc)), %gk: !tt.ptr<f32> {tt.divisibility = 16 : i32} loc("gk"(#loc)), %T: i32 loc("T"(#loc))) attributes {noinline = false} {
++    %spec_T = arith.constant 4096 : i32
+     %cst = arith.constant dense<128> : tensor<128xi32, #ttg.slice<{dim = 0, parent = #blocked}>> loc(#loc1)
+     %cst_0 = arith.constant dense<0.000000e+00> : tensor<128xf32, #ttg.slice<{dim = 0, parent = #blocked}>> loc(#loc1)
+     %cst_1 = arith.constant dense<2048> : tensor<64x1xi64, #blocked> loc(#loc1)
+@@ -34,13 +35,19 @@
+     %c2048_i64 = arith.constant 2048 : i64 loc(#loc1)
+     %cst_9 = arith.constant dense<0.000000e+00> : tensor<64x128xf32, #blocked> loc(#loc1)
+     %cst_10 = arith.constant dense<0.000000e+00> : tensor<64x128xf32, #mma> loc(#loc1)
+-    %0 = tt.get_program_id x : i32 loc(#loc2)
++    %physical_x = tt.get_program_id x : i32
++    %physical_y = tt.get_program_id y : i32
++    %grid_x = arith.constant 64 : i32
++    %grid_y = arith.constant 64 : i32
++    %prefix = arith.muli %physical_y, %grid_x : i32
++    %flat_id = arith.addi %prefix, %physical_x : i32
++    %0 = arith.divui %flat_id, %grid_y : i32
++    %2 = arith.remui %flat_id, %grid_y : i32
+     %1 = arith.extsi %0 : i32 to i64 loc(#loc3)
+-    %2 = tt.get_program_id y : i32 loc(#loc4)
+     %3 = arith.extsi %2 : i32 to i64 loc(#loc5)
+     %4 = arith.divsi %3, %c16_i64 : i64 loc(#loc6)
+     %5 = arith.remsi %3, %c16_i64 : i64 loc(#loc7)
+-    %6 = arith.extsi %T : i32 to i64 loc(#loc8)
++    %6 = arith.extsi %spec_T : i32 to i64 loc(#loc8)
+     %7 = arith.muli %4, %6 : i64 loc(#loc8)
+     %k_11 = arith.muli %7, %c16_i64 : i64 loc(#loc110)
+     %k_12 = arith.addi %k_11, %5 : i64 loc(#loc111)
+@@ -67,8 +74,8 @@
+     %o_t_32 = arith.addi %o_t_30, %o_t_28 : tensor<64xi64, #ttg.slice<{dim = 1, parent = #blocked}>> loc(#loc126)
+     %m_t = tt.splat %6 : i64 -> tensor<64xi64, #ttg.slice<{dim = 1, parent = #blocked1}>> loc(#loc127)
+     %m_t_33 = tt.splat %6 : i64 -> tensor<64xi64, #ttg.slice<{dim = 1, parent = #blocked}>> loc(#loc127)
+-    %m_t_34 = arith.cmpi slt, %o_t_31, %m_t : tensor<64xi64, #ttg.slice<{dim = 1, parent = #blocked1}>> loc(#loc127)
+-    %m_t_35 = arith.cmpi slt, %o_t_32, %m_t_33 : tensor<64xi64, #ttg.slice<{dim = 1, parent = #blocked}>> loc(#loc127)
++    %m_t_34 = arith.constant dense<true> : tensor<64xi1, #ttg.slice<{dim = 1, parent = #blocked1}>>
++    %m_t_35 = arith.constant dense<true> : tensor<64xi1, #ttg.slice<{dim = 1, parent = #blocked}>>
+     %p_b = arith.muli %o_t_32, %cst_6 : tensor<64xi64, #ttg.slice<{dim = 1, parent = #blocked}>> loc(#loc128)
+     %p_b_36 = tt.splat %beta_19 : !tt.ptr<f32> -> tensor<64x!tt.ptr<f32>, #ttg.slice<{dim = 1, parent = #blocked}>> loc(#loc129)
+     %p_b_37 = tt.addptr %p_b_36, %p_b : tensor<64x!tt.ptr<f32>, #ttg.slice<{dim = 1, parent = #blocked}>>, tensor<64xi64, #ttg.slice<{dim = 1, parent = #blocked}>> loc(#loc129)
+@@ -115,11 +122,20 @@
+     %b_vb_68 = arith.truncf %b_vb_67 : tensor<64x128xf32, #blocked> to tensor<64x128xbf16, #blocked> loc(#loc152)
+     %b_vb_69 = ttg.local_alloc %b_vb_68 : (tensor<64x128xbf16, #blocked>) -> !ttg.memdesc<64x128xbf16, #shared, #smem> loc(#loc152)
+     ttng.fence_async_shared {bCluster = false} loc(#loc153)
++    %m_k = arith.cmpi slt, %o_v, %cst : tensor<128xi32, #ttg.slice<{dim = 0, parent = #blocked}>> loc(#loc154)
++    %last_idx = arith.addi %o_t, %c64_i64 : i64 loc(#loc174)
++    %last_idx_90 = arith.minsi %last_idx, %6 : i64 loc(#loc175)
++    %last_idx_91 = arith.subi %last_idx_90, %c1_i64 : i64 loc(#loc176)
++    %b_gn = arith.muli %last_idx_91, %c2048_i64 : i64 loc(#loc177)
++    %b_gn_92 = arith.addi %k_13, %b_gn : i64 loc(#loc191)
++    %b_gn_93 = tt.addptr %gk, %b_gn_92 : !tt.ptr<f32>, i64 loc(#loc191)
++    %b_gn_94 = tt.splat %b_gn_93 : !tt.ptr<f32> -> tensor<128x!tt.ptr<f32>, #ttg.slice<{dim = 0, parent = #blocked}>> loc(#loc179)
++    %b_gn_95 = tt.addptr %b_gn_94, %o_v : tensor<128x!tt.ptr<f32>, #ttg.slice<{dim = 0, parent = #blocked}>>, tensor<128xi32, #ttg.slice<{dim = 0, parent = #blocked}>> loc(#loc179)
++    %b_gn_96 = tt.load %b_gn_95, %m_k, %cst_0 : tensor<128x!tt.ptr<f32>, #ttg.slice<{dim = 0, parent = #blocked}>> loc(#loc180)
+     %b_u = ttng.warp_group_dot %b_A_52, %b_vb_69, %cst_10 {inputPrecision = 0 : i32} : !ttg.memdesc<64x64xbf16, #shared, #smem> * !ttg.memdesc<64x128xbf16, #shared, #smem> -> tensor<64x128xf32, #mma> loc(#loc153)
+     %8 = arith.truncf %b_u : tensor<64x128xf32, #mma> to tensor<64x128xbf16, #mma> loc(#loc53)
+     %9 = ttg.convert_layout %8 : tensor<64x128xbf16, #mma> -> tensor<64x128xbf16, #blocked> loc(#loc54)
+     tt.store %p_u_64, %9, %m_v_56 : tensor<64x128x!tt.ptr<bf16>, #blocked> loc(#loc54)
+-    %m_k = arith.cmpi slt, %o_v, %cst : tensor<128xi32, #ttg.slice<{dim = 0, parent = #blocked}>> loc(#loc154)
+     %m_tk = tt.expand_dims %m_k {axis = 0 : i32} : tensor<128xi1, #ttg.slice<{dim = 0, parent = #blocked}>> -> tensor<1x128xi1, #blocked> loc(#loc155)
+     %m_tk_70 = tt.broadcast %m_tk : tensor<1x128xi1, #blocked> -> tensor<64x128xi1, #blocked> loc(#loc156)
+     %m_tk_71 = arith.andi %m_v_54, %m_tk_70 : tensor<64x128xi1, #blocked> loc(#loc156)
+@@ -154,15 +170,6 @@
+     %b_qg_89 = arith.mulf %b_qg, %b_gk_exp : tensor<64x128xf32, #blocked> loc(#loc173)
+     %10 = arith.truncf %b_qg_89 : tensor<64x128xf32, #blocked> to tensor<64x128xbf16, #blocked> loc(#loc76)
+     tt.store %p_qg_88, %10, %m_tk_71 : tensor<64x128x!tt.ptr<bf16>, #blocked> loc(#loc77)
+-    %last_idx = arith.addi %o_t, %c64_i64 : i64 loc(#loc174)
+-    %last_idx_90 = arith.minsi %last_idx, %6 : i64 loc(#loc175)
+-    %last_idx_91 = arith.subi %last_idx_90, %c1_i64 : i64 loc(#loc176)
+-    %b_gn = arith.muli %last_idx_91, %c2048_i64 : i64 loc(#loc177)
+-    %b_gn_92 = arith.addi %k_13, %b_gn : i64 loc(#loc191)
+-    %b_gn_93 = tt.addptr %gk, %b_gn_92 : !tt.ptr<f32>, i64 loc(#loc191)
+-    %b_gn_94 = tt.splat %b_gn_93 : !tt.ptr<f32> -> tensor<128x!tt.ptr<f32>, #ttg.slice<{dim = 0, parent = #blocked}>> loc(#loc179)
+-    %b_gn_95 = tt.addptr %b_gn_94, %o_v : tensor<128x!tt.ptr<f32>, #ttg.slice<{dim = 0, parent = #blocked}>>, tensor<128xi32, #ttg.slice<{dim = 0, parent = #blocked}>> loc(#loc179)
+-    %b_gn_96 = tt.load %b_gn_95, %m_k, %cst_0 : tensor<128x!tt.ptr<f32>, #ttg.slice<{dim = 0, parent = #blocked}>> loc(#loc180)
+     %b_kg = tt.expand_dims %b_gn_96 {axis = 0 : i32} : tensor<128xf32, #ttg.slice<{dim = 0, parent = #blocked}>> -> tensor<1x128xf32, #blocked> loc(#loc181)
+     %b_kg_97 = tt.broadcast %b_kg : tensor<1x128xf32, #blocked> -> tensor<64x128xf32, #blocked> loc(#loc182)
+     %b_kg_98 = arith.subf %b_kg_97, %b_gk : tensor<64x128xf32, #blocked> loc(#loc182)
